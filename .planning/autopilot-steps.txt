@@ -1,0 +1,135 @@
+# ============================================================================
+# Autopilot pipeline: claude-session-manager — Phases 1–10
+# ============================================================================
+# WorkDir: D:\coding\claude-session-manager
+# Launch:
+#   powershell -NoProfile -File C:\tmp\autopilot\run.ps1 `
+#     -WorkDir D:\coding\claude-session-manager -GitCommit
+# Resume from step N:  add -StartAt N
+#
+# MODEL ROUTING:
+#   @opus   /gsd-plan-phase N  → planning on Opus  (thinking)
+#   @sonnet /gsd-execute-phase N → execution on Sonnet (doing)
+#
+# NOTES:
+#   Phase 1 is ALREADY planned (01-01..01-04-PLAN.md, plan-checker PASSED).
+#   Pipeline starts at EXEC of Phase 1 (Step 1).
+#
+#   Phases 2–10 follow the plan→execute pattern.
+#   No tsc/jest gates are listed here — gsd-executor runs `tsc --noEmit`
+#   as the per-task <verify> step and commits atomically per plan.
+#   Add explicit tsc gate steps after Phase 2 (first phase with real code).
+#
+# STEPS SUMMARY:
+#   1  Phase 1  EXEC  (sonnet) — Secure Electron Shell + IPC Skeleton
+#   2  Phase 2  PLAN  (opus)   — ProcessManager + Stdout Passthrough Spike
+#   3  Phase 2  EXEC  (sonnet)
+#   4  Gate: tsc
+#   5  Phase 3  PLAN  (opus)   — StdoutParser + PipelineState + StatusBar
+#   6  Phase 3  EXEC  (sonnet)
+#   7  Gate: tsc
+#   8  Phase 4  PLAN  (opus)   — QueueStore + QueuePanel (read-only)
+#   9  Phase 4  EXEC  (sonnet)
+#  10  Gate: tsc
+#  11  Phase 5  PLAN  (opus)   — Pipeline Controls
+#  12  Phase 5  EXEC  (sonnet)
+#  13  Gate: tsc
+#  14  Phase 6  PLAN  (opus)   — Queue Editing
+#  15  Phase 6  EXEC  (sonnet)
+#  16  Gate: tsc
+#  17  Phase 7  PLAN  (opus)   — Persistence + Orphan Detection
+#  18  Phase 7  EXEC  (sonnet)
+#  19  Gate: tsc
+#  20  Phase 8  PLAN  (opus)   — History Panel
+#  21  Phase 8  EXEC  (sonnet)
+#  22  Gate: tsc
+#  23  Phase 9  PLAN  (opus)   — Resume Toast Notification
+#  24  Phase 9  EXEC  (sonnet)
+#  25  Gate: tsc
+#  26  Phase 10 PLAN  (opus)   — Packaging + Distribution
+#  27  Phase 10 EXEC  (sonnet)
+# ============================================================================
+
+
+# ── PHASE 1: SECURE ELECTRON SHELL + IPC SKELETON (already planned) ─────────
+
+@sonnet /gsd-execute-phase 1
+
+
+# ── PHASE 2: PROCESSMANAGER + STDOUT PASSTHROUGH SPIKE ──────────────────────
+
+@opus /gsd-plan-phase 2
+
+@sonnet /gsd-execute-phase 2
+
+cd /d D:\coding\claude-session-manager && npx tsc --noEmit -p tsconfig.node.json
+
+
+# ── PHASE 3: STDOUTPARSER + PIPELINESTATE + STATUSBAR ───────────────────────
+
+@opus /gsd-plan-phase 3
+
+@sonnet /gsd-execute-phase 3
+
+cd /d D:\coding\claude-session-manager && npx tsc --noEmit
+
+
+# ── PHASE 4: QUEUESTORE + QUEUEPANEL (READ-ONLY) ────────────────────────────
+
+@opus /gsd-plan-phase 4
+
+@sonnet /gsd-execute-phase 4
+
+cd /d D:\coding\claude-session-manager && npx tsc --noEmit
+
+
+# ── PHASE 5: PIPELINE CONTROLS ───────────────────────────────────────────────
+
+@opus /gsd-plan-phase 5
+
+@sonnet /gsd-execute-phase 5
+
+cd /d D:\coding\claude-session-manager && npx tsc --noEmit
+
+
+# ── PHASE 6: QUEUE EDITING ───────────────────────────────────────────────────
+
+@opus /gsd-plan-phase 6
+
+@sonnet /gsd-execute-phase 6
+
+cd /d D:\coding\claude-session-manager && npx tsc --noEmit
+
+
+# ── PHASE 7: PERSISTENCE + ORPHAN DETECTION ──────────────────────────────────
+
+@opus /gsd-plan-phase 7
+
+@sonnet /gsd-execute-phase 7
+
+cd /d D:\coding\claude-session-manager && npx tsc --noEmit
+
+
+# ── PHASE 8: HISTORY PANEL ───────────────────────────────────────────────────
+
+@opus /gsd-plan-phase 8
+
+@sonnet /gsd-execute-phase 8
+
+cd /d D:\coding\claude-session-manager && npx tsc --noEmit
+
+
+# ── PHASE 9: RESUME TOAST NOTIFICATION ───────────────────────────────────────
+
+@opus /gsd-plan-phase 9
+
+@sonnet /gsd-execute-phase 9
+
+cd /d D:\coding\claude-session-manager && npx tsc --noEmit
+
+
+# ── PHASE 10: PACKAGING + DISTRIBUTION ───────────────────────────────────────
+
+@opus /gsd-plan-phase 10
+
+@sonnet /gsd-execute-phase 10
