@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-06-21)
 
 **Core value:** See what Claude is doing right now and control it without touching log files or terminals.
-**Current focus:** Phase 2 — ProcessManager + Stdout Passthrough Spike
+**Current focus:** Phase 3 — StdoutParser + PipelineState + StatusBar
 
 ## Current Position
 
-Phase: 2 of 10 (ProcessManager + Stdout Passthrough Spike)
-Plan: 3 of 3 planned — **PLANNING COMPLETE, READY TO EXECUTE**
+Phase: 3 of 10 (StdoutParser + PipelineState + StatusBar)
+Plan: 2 of 2 planned — **PLANNING COMPLETE, READY TO EXECUTE**
 Status: Planning verified, awaiting execution
-Last activity: 2026-06-21 — Phase 2 planning complete (3 plans, verified by gsd-plan-checker — no blocking issues; 2 non-blocking warnings resolved). Phase 1 executed earlier.
+Last activity: 2026-06-21 — Phase 3 planning complete (2 plans, verified by gsd-plan-checker — PASS, no blocking issues). Artifacts: CONTEXT, 03-RESEARCH, 03-PATTERNS, 03-UI-SPEC, 03-VALIDATION (nyquist_compliant), 03-01/03-02-PLAN. Phases 1–2 executed earlier.
 
-Progress: [█░░░░░░░░░] ~10% (Phase 1 executed; Phase 2 planned, not yet executed)
+Progress: [██░░░░░░░░] ~20% (Phases 1–2 executed; Phase 3 planned, not yet executed)
 
 ## Performance Metrics
 
@@ -70,5 +70,5 @@ Items acknowledged and carried forward from previous milestone close:
 ## Session Continuity
 
 Last session: 2026-06-21
-Stopped at: Phase 2 planning complete — 3 plans (02-01..02-03-PLAN.md) + 02-RESEARCH.md, 02-PATTERNS.md, 02-VALIDATION.md written; verified by gsd-plan-checker (no blocking issues). Next: `/gsd-execute-phase 2` (autopilot step 3).
+Stopped at: Phase 3 planning complete — 2 plans (03-01..03-02-PLAN.md) + CONTEXT.md, 03-RESEARCH.md, 03-PATTERNS.md, 03-UI-SPEC.md, 03-VALIDATION.md written; verified by gsd-plan-checker (PASS, no blocking issues). RESEARCH-over-PATTERNS reconciliations locked: filename `stdout-parser.ts`, Api method `onPipelineState`, `PipelineState`/`PipelineStatus` in ipc.ts. Next: `/gsd-execute-phase 3` (autopilot step). Pure parser+reducer (src/shared) TDD-unit-tested; StatusBar verified manually (no jsdom env).
 Resume file: None

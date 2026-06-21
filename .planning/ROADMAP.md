@@ -63,7 +63,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. User sees a pipeline status indicator showing Idle / Running / Waiting / Done / Error with distinct colors
   3. When a rate-limit wait occurs, user sees a live countdown to auto-resume that stays accurate (recomputed from an absolute resume timestamp, no drift)
   4. Pipeline state is owned by the main process as the single source of truth; reloading the renderer does not lose state
-**Plans**: TBD
+**Plans**: 2 plans
+  - [ ] 03-01-PLAN.md — Pure core + IPC contract: stdout-parser.ts (parseLine), pipeline-state.ts (reducePipeline+initialState), additive PipelineState/PipelineStatus types + pipeline:state:get/changed channels + getPipelineState/onPipelineState Api
+  - [ ] 03-02-PLAN.md — Main wiring + UI: pipeline-tracker.ts (main-owned state), main/preload wiring (reset+state:get handler+invoke/sub), StatusBar.tsx (pull-on-mount, subscribe, drift-free countdown) + App.tsx mount
 **UI hint**: yes
 
 ### Phase 4: QueueStore + QueuePanel (read-only)
@@ -152,7 +154,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 |-------|----------------|--------|-----------|
 | 1. Secure Electron Shell + IPC Skeleton | 0/4 | Not started | - |
 | 2. ProcessManager + Stdout Passthrough Spike | 0/3 | Not started | - |
-| 3. StdoutParser + PipelineState + StatusBar | 0/TBD | Not started | - |
+| 3. StdoutParser + PipelineState + StatusBar | 0/2 | Planned | - |
 | 4. QueueStore + QueuePanel (read-only) | 0/TBD | Not started | - |
 | 5. Pipeline Controls | 0/TBD | Not started | - |
 | 6. Queue Editing | 0/TBD | Not started | - |
