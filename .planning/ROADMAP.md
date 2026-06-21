@@ -34,7 +34,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Renderer runs with contextIsolation:true, sandbox:true, nodeIntegration:false (verifiable: renderer cannot access Node/require)
   3. A single typed `window.api` ping invoke completes a renderer→main→renderer round-trip
   4. Launching a second instance focuses the existing window instead of opening a duplicate
-**Plans**: TBD
+**Plans**: 4 plans
+  - [ ] 01-PLAN-01.md — Scaffold electron-vite React-TS project + Vitest + shared IPC contract
+  - [ ] 01-PLAN-02.md — Harden main: secure webPreferences, always-on-top, single-instance lock, ping handler
+  - [ ] 01-PLAN-03.md — Wire typed window.api.ping (preload + renderer) + CSP
+  - [ ] 01-PLAN-04.md — Runtime security self-check + manual verification checklist
 
 ### Phase 2: ProcessManager + Stdout Passthrough Spike
 **Goal**: Spawn `run.ps1` as a child process and stream its raw stdout live into the UI, empirically confirming what streams during a step vs. arrives at step-end, and what encoding the output uses — before any parser depends on those assumptions.
@@ -143,7 +147,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Secure Electron Shell + IPC Skeleton | 0/TBD | Not started | - |
+| 1. Secure Electron Shell + IPC Skeleton | 0/4 | Not started | - |
 | 2. ProcessManager + Stdout Passthrough Spike | 0/TBD | Not started | - |
 | 3. StdoutParser + PipelineState + StatusBar | 0/TBD | Not started | - |
 | 4. QueueStore + QueuePanel (read-only) | 0/TBD | Not started | - |
