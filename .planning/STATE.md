@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-06-21)
 
 **Core value:** See what Claude is doing right now and control it without touching log files or terminals.
-**Current focus:** Phase 3 — StdoutParser + PipelineState + StatusBar
+**Current focus:** Phase 4 — QueueStore + QueuePanel (read-only)
 
 ## Current Position
 
-Phase: 3 of 10 (StdoutParser + PipelineState + StatusBar)
+Phase: 4 of 10 (QueueStore + QueuePanel — read-only)
 Plan: 2 of 2 planned — **PLANNING COMPLETE, READY TO EXECUTE**
 Status: Planning verified, awaiting execution
-Last activity: 2026-06-21 — Phase 3 planning complete (2 plans, verified by gsd-plan-checker — PASS, no blocking issues). Artifacts: CONTEXT, 03-RESEARCH, 03-PATTERNS, 03-UI-SPEC, 03-VALIDATION (nyquist_compliant), 03-01/03-02-PLAN. Phases 1–2 executed earlier.
+Last activity: 2026-06-21 — Phase 4 planning complete (2 plans, verified by gsd-plan-checker — PASS-WITH-NITS; the lone export-naming nit resolved → all artifacts now consistent on `initialQueueState`). Artifacts: CONTEXT, 04-RESEARCH, 04-PATTERNS, 04-UI-SPEC, 04-VALIDATION (nyquist_compliant), 04-01/04-02-PLAN. Phases 1–3 executed earlier (Phase 3: vitest 81/81, both tsc gates exit 0).
 
-Progress: [██░░░░░░░░] ~20% (Phases 1–2 executed; Phase 3 planned, not yet executed)
+Progress: [███░░░░░░░] ~30% (Phases 1–3 executed; Phase 4 planned, not yet executed)
 
 ## Performance Metrics
 

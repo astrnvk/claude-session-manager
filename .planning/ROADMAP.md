@@ -75,9 +75,11 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Success Criteria** (what must be TRUE):
   1. User sees all steps from steps.txt listed in order in a read-only queue panel
   2. Each step shows its status: pending / running / done / error / skipped
-  3. Done status is driven by authoritative completion markers (state/*.DONE) via chokidar, not by stdout guessing alone
-  4. steps.txt is parsed losslessly (comments and formatting preserved in the in-memory model)
-**Plans**: TBD
+  3. Done status is driven by run.ps1's own authoritative completion markers — the post-commit stdout lines `Committed step N.` / `Step N made no file changes; nothing to commit.` (parsed by Phase 3's stdout-parser), not by stdout guessing alone _(supersedes the original `state/*.DONE` via chokidar premise: run.ps1 writes no `state/*.DONE` files and PROJECT.md forbids changing the pipeline format — see CONTEXT.md criterion 3)_
+  4. steps.txt is parsed losslessly (comments and formatting preserved in the in-memory model; only executable lines get execution indices, mirroring run.ps1's line filter)
+**Plans**: 2 plans
+  - [ ] 04-01-PLAN.md — Pure core + IPC contract: steps-parser.ts (parseSteps, lossless; execIndex on executable lines only), queue-state.ts (reduceQueue+seedQueue+initialQueueState), additive QueueStep/QueueState types + queue:get/changed channels + getQueue/onQueue Api
+  - [ ] 04-02-PLAN.md — Main wiring + UI: queue-store.ts (main-owned, reads steps.txt + reduces the shared ParseEvent stream), main/preload wiring (reset+queue:get handler+invoke/sub), QueuePanel.tsx (pull-on-mount, subscribe, per-step status) + App.tsx mount
 **UI hint**: yes
 
 ### Phase 5: Pipeline Controls
@@ -155,7 +157,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 1. Secure Electron Shell + IPC Skeleton | 0/4 | Not started | - |
 | 2. ProcessManager + Stdout Passthrough Spike | 0/3 | Not started | - |
 | 3. StdoutParser + PipelineState + StatusBar | 0/2 | Planned | - |
-| 4. QueueStore + QueuePanel (read-only) | 0/TBD | Not started | - |
+| 4. QueueStore + QueuePanel (read-only) | 0/2 | Planned | - |
 | 5. Pipeline Controls | 0/TBD | Not started | - |
 | 6. Queue Editing | 0/TBD | Not started | - |
 | 7. Persistence + Orphan Detection | 0/TBD | Not started | - |
