@@ -29,6 +29,20 @@
   --color-background-mute: var(--ev-c-black-mute);
 
   --color-text: var(--ev-c-text-1);
+
+  /* StatusBar tokens */
+  --sb-surface:        #202127;
+  --sb-surface-raised: #2a2c34;
+  --sb-border:         #32363f;
+  --sb-text:           rgba(255, 255, 245, 0.86);
+  --sb-text-dim:       rgba(235, 235, 245, 0.6);
+  --sb-accent:         #58a6ff;
+
+  --sb-status-idle:    #8b949e;
+  --sb-status-running: #3fb950;
+  --sb-status-waiting: #e3b341;
+  --sb-status-done:    #56d364;
+  --sb-status-error:   #f85149;
 }
 
 *,

@@ -9,6 +9,7 @@ import {
   type PipelineStdoutPayload,
   type PipelineLinePayload,
   type PipelineExitPayload,
+  type PipelineState,
 } from './ipc'
 
 describe('IPC contract — channel names', () => {
@@ -34,6 +35,14 @@ describe('IPC contract — channel names', () => {
 
   it('exposes stable pipeline:exit channel', () => {
     expect(IpcChannels.pipelineExit).toBe('pipeline:exit')
+  })
+
+  it('exposes stable pipeline:state:get channel', () => {
+    expect(IpcChannels.pipelineStateGet).toBe('pipeline:state:get')
+  })
+
+  it('exposes stable pipeline:state:changed channel', () => {
+    expect(IpcChannels.pipelineStateChanged).toBe('pipeline:state:changed')
   })
 })
 
@@ -67,6 +76,16 @@ describe('IPC contract — Api type signatures', () => {
   it('onExit takes a callback and returns an unsubscribe fn', () => {
     expectTypeOf<Api['onExit']>().toEqualTypeOf<
       (cb: (payload: PipelineExitPayload) => void) => () => void
+    >()
+  })
+
+  it('getPipelineState returns Promise<PipelineState>', () => {
+    expectTypeOf<Api['getPipelineState']>().toEqualTypeOf<() => Promise<PipelineState>>()
+  })
+
+  it('onPipelineState takes a callback and returns an unsubscribe fn', () => {
+    expectTypeOf<Api['onPipelineState']>().toEqualTypeOf<
+      (cb: (state: PipelineState) => void) => () => void
     >()
   })
 })

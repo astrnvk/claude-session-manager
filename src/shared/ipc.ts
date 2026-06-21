@@ -8,6 +8,8 @@ export const IpcChannels = {
   pipelineStdout: 'pipeline:stdout',
   pipelineLine: 'pipeline:line',
   pipelineExit: 'pipeline:exit',
+  pipelineStateGet: 'pipeline:state:get',
+  pipelineStateChanged: 'pipeline:state:changed',
 } as const
 
 // ---------------------------------------------------------------------------
@@ -49,6 +51,23 @@ export interface PipelineExitPayload {
 }
 
 // ---------------------------------------------------------------------------
+// Pipeline state types (owned by main, surfaced to renderer via IPC)
+// ---------------------------------------------------------------------------
+
+export type PipelineStatus = 'idle' | 'running' | 'waiting' | 'done' | 'error'
+
+export interface PipelineState {
+  status: PipelineStatus
+  current: number | null
+  total: number | null
+  task: string | null
+  model: string | null
+  resumeAt: number | null
+  attempt: number | null
+  exitCode: number | null
+}
+
+// ---------------------------------------------------------------------------
 // Renderer-visible Api shape (exposed via contextBridge)
 // ---------------------------------------------------------------------------
 
@@ -59,4 +78,6 @@ export interface Api {
   onStdout: (cb: (payload: PipelineStdoutPayload) => void) => () => void
   onLine: (cb: (payload: PipelineLinePayload) => void) => () => void
   onExit: (cb: (payload: PipelineExitPayload) => void) => () => void
+  getPipelineState: () => Promise<PipelineState>
+  onPipelineState: (cb: (state: PipelineState) => void) => () => void
 }

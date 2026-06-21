@@ -1,0 +1,125 @@
+/* src/renderer/src/components/StatusBar.css */
+.sb-root {
+  background: var(--sb-surface, #202127);
+  border-bottom: 1px solid var(--sb-border, #32363f);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, 'Courier New', monospace;
+  color: var(--sb-text, rgba(255, 255, 245, 0.86));
+  user-select: none;
+}
+
+/* Row 1: pill | step | countdown | model chip | task (shrinks) */
+.sb-row1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  margin-bottom: 5px;
+}
+
+/* Status pill */
+.sb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sb-pill--idle    { color: var(--sb-status-idle,    #8b949e); }
+.sb-pill--running { color: var(--sb-status-running, #3fb950); }
+.sb-pill--waiting { color: var(--sb-status-waiting, #e3b341); }
+.sb-pill--done    { color: var(--sb-status-done,    #56d364); }
+.sb-pill--error   { color: var(--sb-status-error,   #f85149); }
+
+.sb-dot--pulse {
+  animation: sb-pulse 1.6s ease-in-out infinite;
+}
+@keyframes sb-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-dot--pulse { animation: none; }
+}
+
+/* Step counter */
+.sb-step {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Countdown slot — fixed width so layout doesn't reflow */
+.sb-countdown {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Model chip */
+.sb-model-chip {
+  background: var(--sb-surface-raised, #2a2c34);
+  border: 1px solid rgba(88, 166, 255, 0.25);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: var(--sb-text-dim, rgba(235, 235, 245, 0.6));
+  max-width: 10ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Task label — the flex-shrink element */
+.sb-task {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-dim {
+  color: var(--sb-text-dim, rgba(235, 235, 245, 0.6));
+}
+
+/* Row 2: progress bar + percent */
+.sb-row2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-track {
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sb-surface-raised, #2a2c34);
+  overflow: hidden;
+}
+
+.sb-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--sb-accent, #58a6ff);
+  transition: width 200ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-fill { transition: none; }
+}
+
+.sb-pct {
+  flex-shrink: 0;
+  width: 4ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

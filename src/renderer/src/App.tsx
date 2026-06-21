@@ -1,5 +1,6 @@
 // src/renderer/src/App.tsx
 import { useCallback, useEffect, useRef, useState } from 'react'
+import StatusBar from './components/StatusBar'
 
 const MAX_BUF = 200_000 // ~200KB — bounds renderer memory (Pitfall 8)
 
@@ -62,6 +63,7 @@ export default function App(): React.JSX.Element {
 
   return (
     <main style={{ fontFamily: 'system-ui', padding: 16 }}>
+      <StatusBar />
       <h1 style={{ fontSize: 18, marginBottom: 8 }}>Claude Session Manager</h1>
       <p style={{ fontSize: 12, color: '#888', margin: '0 0 12px' }}>ping → {pong}</p>
 
