@@ -2,9 +2,14 @@ import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { IpcChannels } from '../shared/ipc'
+import { ProcessManager } from './process-manager'
 import icon from '../../resources/icon.png?asset'
 
 let mainWindow: BrowserWindow | null = null
+
+const pm = new ProcessManager((channel, payload) => {
+  mainWindow?.webContents.send(channel, payload)
+})
 
 function createWindow(): BrowserWindow {
   const win = new BrowserWindow({
@@ -71,7 +76,30 @@ if (!gotTheLock) {
 
     ipcMain.handle(IpcChannels.ping, () => 'pong')
 
+    ipcMain.handle(IpcChannels.pipelineStart, (_event, raw: unknown) => {
+      const opts = (raw ?? {}) as Record<string, unknown>
+      const dryRun = opts.dryRun === true
+      const startAt =
+        typeof opts.startAt === 'number' &&
+        Number.isFinite(opts.startAt) &&
+        opts.startAt > 0
+          ? Math.floor(opts.startAt)
+          : undefined
+      const workDir =
+        typeof opts.workDir === 'string' && opts.workDir.length > 0
+          ? opts.workDir
+          : undefined
+      const gitCommit = opts.gitCommit === true
+      return pm.start({ dryRun, startAt, workDir, gitCommit })
+    })
+
+    ipcMain.handle(IpcChannels.pipelineStop, () => pm.stop())
+
     mainWindow = createWindow()
+
+    app.on('before-quit', () => {
+      void pm.stop()
+    })
 
     app.on('activate', function () {
       if (BrowserWindow.getAllWindows().length === 0) createWindow()

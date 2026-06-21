@@ -1,9 +1,37 @@
 // src/preload/index.ts
-import { contextBridge, ipcRenderer } from 'electron'
-import { IpcChannels, type Api } from '../shared/ipc'
+import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
+import {
+  IpcChannels,
+  type Api,
+  type PipelineStartOpts,
+  type PipelineStdoutPayload,
+  type PipelineLinePayload,
+  type PipelineExitPayload,
+} from '../shared/ipc'
+
+/** Subscribe to a push channel; strips the raw IpcRendererEvent and returns an unsubscribe fn. */
+function sub<T>(channel: string, cb: (payload: T) => void): () => void {
+  const handler = (_evt: IpcRendererEvent, payload: T): void => cb(payload)
+  ipcRenderer.on(channel, handler)
+  return () => ipcRenderer.removeListener(channel, handler)
+}
 
 const api: Api = {
-  ping: () => ipcRenderer.invoke(IpcChannels.ping)
+  ping: () => ipcRenderer.invoke(IpcChannels.ping),
+
+  startPipeline: (opts: PipelineStartOpts) =>
+    ipcRenderer.invoke(IpcChannels.pipelineStart, opts),
+
+  stopPipeline: () => ipcRenderer.invoke(IpcChannels.pipelineStop),
+
+  onStdout: (cb: (payload: PipelineStdoutPayload) => void) =>
+    sub<PipelineStdoutPayload>(IpcChannels.pipelineStdout, cb),
+
+  onLine: (cb: (payload: PipelineLinePayload) => void) =>
+    sub<PipelineLinePayload>(IpcChannels.pipelineLine, cb),
+
+  onExit: (cb: (payload: PipelineExitPayload) => void) =>
+    sub<PipelineExitPayload>(IpcChannels.pipelineExit, cb),
 }
 
 if (process.contextIsolated) {
