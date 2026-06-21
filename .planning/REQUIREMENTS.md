@@ -58,21 +58,23 @@
 
 ## Traceability
 
-| REQ-ID | Phase | Notes |
-|--------|-------|-------|
-| MONITOR-01 | Phase 3 | Depends on StdoutParser (Phase 2) |
-| MONITOR-02 | Phase 2 | Core value — live stdout passthrough |
-| MONITOR-03 | Phase 4 | Depends on QueueStore + StateWatcher |
-| MONITOR-04 | Phase 3 | Depends on StdoutParser state machine |
-| MONITOR-05 | Phase 3 | Rate-limit countdown from parsed stdout |
-| CTRL-01 | Phase 5 | Depends on ProcessManager (Phase 2) |
-| CTRL-02 | Phase 5 | taskkill /T /F tree-kill |
-| CTRL-03 | Phase 5 | Stop-after-current-step logic |
-| CTRL-04 | Phase 5 | -StartAt N flag passthrough |
-| QUEUE-01 | Phase 4 | steps.txt parse → QueueStore |
-| QUEUE-02 | Phase 6 | Form UI + steps.txt write |
-| QUEUE-03 | Phase 6 | Queue editing, gated on not-running |
-| QUEUE-04 | Phase 6 | Drag-and-drop reorder |
-| HIST-01 | Phase 8 | Run history persistence |
-| HIST-02 | Phase 8 | stepNN.log file reading via chokidar |
-| NOTIF-01 | Phase 9 | Electron Notification + AUMID |
+| REQ-ID | Phase | Status | Notes |
+|--------|-------|--------|-------|
+| MONITOR-01 | Phase 3 | Pending | Current step + progress bar from parsed stdout |
+| MONITOR-02 | Phase 2 | Pending | Core value — live stdout passthrough |
+| MONITOR-03 | Phase 4 | Pending | Per-step status via QueueStore + StateWatcher |
+| MONITOR-04 | Phase 3 | Pending | Status indicator from StdoutParser state machine |
+| MONITOR-05 | Phase 3 | Pending | Rate-limit countdown from parsed stdout |
+| CTRL-01 | Phase 5 | Pending | Start — spawn run.ps1 (ProcessManager from Phase 2) |
+| CTRL-02 | Phase 5 | Pending | Stop — taskkill /T /F tree-kill |
+| CTRL-03 | Phase 5 | Pending | Pause — stop-after-current-step logic |
+| CTRL-04 | Phase 5 | Pending | Restart — -StartAt N flag passthrough |
+| QUEUE-01 | Phase 4 | Pending | steps.txt parse → QueueStore (read-only view) |
+| QUEUE-02 | Phase 6 | Pending | Add via form + steps.txt write |
+| QUEUE-03 | Phase 6 | Pending | Delete, gated on not-running |
+| QUEUE-04 | Phase 6 | Pending | Drag-and-drop reorder |
+| HIST-01 | Phase 8 | Pending | Run history list |
+| HIST-02 | Phase 8 | Pending | stepNN.log file reading via chokidar |
+| NOTIF-01 | Phase 9 | Pending | Electron Notification + AUMID on resume |
+
+**Coverage:** 16/16 v1 requirements mapped to exactly one phase — no orphans, no duplicates. Phases 1 (secure shell), 7 (persistence/orphan detection), and 10 (packaging/distribution) are foundation/resilience phases with no user-facing requirement but are load-bearing for the rest.
