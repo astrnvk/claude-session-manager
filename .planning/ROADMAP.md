@@ -49,7 +49,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Streamed text is correctly decoded (no mojibake) with partial-line chunks reassembled into whole lines
   3. The empirical streaming granularity (live banners/waits vs. step-end bodies) is documented for the parser to rely on
   4. The spawn path is built with `taskkill /PID <pid> /T /F` tree-kill and PID tracking designed in from the first spawn (not retrofitted)
-**Plans**: TBD
+**Plans**: 3 plans
+  - [ ] 02-01-PLAN.md — ProcessManager core: argv builder, spawn (no shell), sync PID capture, StringDecoder+line-buffer dual-emit, taskkill /T /F stop
+  - [ ] 02-02-PLAN.md — IPC wiring: extend shared contract with pipeline:start/stop/stdout, ipcMain handlers, preload window.api (startPipeline/stopPipeline/onStdout)
+  - [ ] 02-03-PLAN.md — Renderer live pane + first-chunk hex capture; run §6 empirical methodology and write EMPIRICAL-FINDINGS.md (MONITOR-02)
 
 ### Phase 3: StdoutParser + PipelineState + StatusBar
 **Goal**: Convert the raw stdout stream into authoritative typed pipeline state and surface it as the core "what is Claude doing right now" view — current step, progress, status, and rate-limit countdown.
@@ -148,7 +151,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Secure Electron Shell + IPC Skeleton | 0/4 | Not started | - |
-| 2. ProcessManager + Stdout Passthrough Spike | 0/TBD | Not started | - |
+| 2. ProcessManager + Stdout Passthrough Spike | 0/3 | Not started | - |
 | 3. StdoutParser + PipelineState + StatusBar | 0/TBD | Not started | - |
 | 4. QueueStore + QueuePanel (read-only) | 0/TBD | Not started | - |
 | 5. Pipeline Controls | 0/TBD | Not started | - |

@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-06-21)
 
 **Core value:** See what Claude is doing right now and control it without touching log files or terminals.
-**Current focus:** Phase 1 — Secure Electron Shell + IPC Skeleton
+**Current focus:** Phase 2 — ProcessManager + Stdout Passthrough Spike
 
 ## Current Position
 
-Phase: 1 of 10 (Secure Electron Shell + IPC Skeleton)
-Plan: 4 of 4 in current phase — **PLANNING COMPLETE, READY TO EXECUTE**
+Phase: 2 of 10 (ProcessManager + Stdout Passthrough Spike)
+Plan: 3 of 3 planned — **PLANNING COMPLETE, READY TO EXECUTE**
 Status: Planning verified, awaiting execution
-Last activity: 2026-06-21 — Phase 1 planning complete (4 plans, verified by gsd-plan-checker — PASSED)
+Last activity: 2026-06-21 — Phase 2 planning complete (3 plans, verified by gsd-plan-checker — no blocking issues; 2 non-blocking warnings resolved). Phase 1 executed earlier.
 
-Progress: [░░░░░░░░░░] 0% (Phase 1 planned, not yet executed)
+Progress: [█░░░░░░░░░] ~10% (Phase 1 executed; Phase 2 planned, not yet executed)
 
 ## Performance Metrics
 
@@ -56,7 +56,7 @@ None yet.
 
 [Issues that affect future work]
 
-- Research gap (resolve in Phase 2): verify run.ps1 live-stream granularity and stdout encoding (UTF-8 vs UTF-16LE) empirically before building the parser.
+- Research gap (resolve in Phase 2): verify run.ps1 live-stream granularity and stdout encoding (UTF-8 vs UTF-16LE) empirically before building the parser. **Phase 2 planning scoped this directly** — RESEARCH confirmed (from run.ps1 source) that claude bodies are buffered and emitted in ONE burst at step-end (`Write-Host $outStr`, ~L219) while run.ps1's own banners stream live line-by-line; pipe encoding is genuinely unknown (console UTF-8 setting at L55-56 doesn't apply to a redirected Node pipe) and must be measured. 02-03 writes `EMPIRICAL-FINDINGS.md` as Phase 3's ground truth.
 - Research gap (resolve before Phase 8): run.ps1 overwrites logs/stepNN.log — decide UI-side per-run archiving vs. a backward-compatible run.ps1 change.
 
 ## Deferred Items
@@ -70,5 +70,5 @@ Items acknowledged and carried forward from previous milestone close:
 ## Session Continuity
 
 Last session: 2026-06-21
-Stopped at: Phase 1 planning complete — 4 plans (01-01..01-04-PLAN.md) written and verified by gsd-plan-checker (PASSED, 2 non-blocking warnings). Next: `/gsd-execute-phase 1` or autopilot steps.txt.
+Stopped at: Phase 2 planning complete — 3 plans (02-01..02-03-PLAN.md) + 02-RESEARCH.md, 02-PATTERNS.md, 02-VALIDATION.md written; verified by gsd-plan-checker (no blocking issues). Next: `/gsd-execute-phase 2` (autopilot step 3).
 Resume file: None
