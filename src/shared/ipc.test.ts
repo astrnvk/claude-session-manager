@@ -12,6 +12,9 @@ import {
   type PipelineState,
   type QueueState,
   type QueueMutationResult,
+  type HistoryRun,
+  type HistoryReadStepLogRequest,
+  type HistoryReadStepLogResult,
 } from './ipc'
 
 describe('IPC contract — channel names', () => {
@@ -140,6 +143,24 @@ describe('queue mutation channels', () => {
       queueReorder: (payload: import('./ipc').QueueReorderPayload) => Promise<QueueMutationResult>
     } extends Pick<Api, 'queueAdd' | 'queueDelete' | 'queueReorder'> ? true : false
     const check: HasMethods = true
+    expect(check).toBe(true)
+  })
+})
+
+describe('history channels', () => {
+  it('historyListRuns channel name', () => {
+    expect(IpcChannels.historyListRuns).toBe('history:listRuns')
+  })
+  it('historyReadStepLog channel name', () => {
+    expect(IpcChannels.historyReadStepLog).toBe('history:readStepLog')
+  })
+  it('Api has listHistoryRuns and readHistoryStepLog methods', () => {
+    // Compile-time type check — if Api is missing these methods, tsc fails here.
+    type HasHistoryMethods = {
+      listHistoryRuns:    ()                                  => Promise<HistoryRun[]>
+      readHistoryStepLog: (req: HistoryReadStepLogRequest)    => Promise<HistoryReadStepLogResult>
+    } extends Pick<Api, 'listHistoryRuns' | 'readHistoryStepLog'> ? true : false
+    const check: HasHistoryMethods = true
     expect(check).toBe(true)
   })
 })

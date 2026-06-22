@@ -16,6 +16,8 @@ export const IpcChannels = {
   queueAdd:     'queue:add',
   queueDelete:  'queue:delete',
   queueReorder: 'queue:reorder',
+  historyListRuns:    'history:listRuns',
+  historyReadStepLog: 'history:readStepLog',
 } as const
 
 // ---------------------------------------------------------------------------
@@ -104,6 +106,30 @@ export interface QueueMutationResult {
 }
 
 // ---------------------------------------------------------------------------
+// History types (Phase 8)
+// ---------------------------------------------------------------------------
+
+export interface HistoryRun {
+  runId:     string
+  startedAt: string         // ISO 8601 (filename-safe — colons replaced)
+  endedAt:   string | null  // null while a run is in progress
+  exitCode:  number | null
+  stepCount: number         // number of stepNN.log files archived
+}
+
+export interface HistoryReadStepLogRequest {
+  runId:  string
+  stepNo: number
+}
+
+export interface HistoryReadStepLogResult {
+  ok:        boolean
+  content?:  string   // log file contents; may be truncated tail if file > 5MB
+  truncated?: boolean
+  error?:    string
+}
+
+// ---------------------------------------------------------------------------
 // Pipeline state types (owned by main, surfaced to renderer via IPC)
 // ---------------------------------------------------------------------------
 
@@ -139,4 +165,6 @@ export interface Api {
   queueAdd:     (payload: QueueAddPayload)     => Promise<QueueMutationResult>
   queueDelete:  (payload: QueueDeletePayload)  => Promise<QueueMutationResult>
   queueReorder: (payload: QueueReorderPayload) => Promise<QueueMutationResult>
+  listHistoryRuns:    ()                                  => Promise<HistoryRun[]>
+  readHistoryStepLog: (req: HistoryReadStepLogRequest)    => Promise<HistoryReadStepLogResult>
 }
