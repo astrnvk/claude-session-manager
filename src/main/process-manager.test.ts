@@ -215,3 +215,44 @@ describe('ProcessManager.start', () => {
     expect(second.ok).toBe(false)
   })
 })
+
+// ---------------------------------------------------------------------------
+// ProcessManager.start — onSpawned callback
+// ---------------------------------------------------------------------------
+describe('ProcessManager.start — onSpawned callback', () => {
+  it('T1: invokes onSpawned exactly once on successful spawn', () => {
+    const fakeChild = makeFakeChild(9001)
+    mockSpawn.mockReturnValue(fakeChild as any)
+    const pm = new ProcessManager(() => {})
+    const onSpawned = vi.fn()
+    pm.start({}, onSpawned)
+    expect(onSpawned).toHaveBeenCalledTimes(1)
+  })
+
+  it('T2: does NOT invoke onSpawned when spawn throws', () => {
+    mockSpawn.mockImplementation(() => { throw new Error('spawn failed') })
+    const pm = new ProcessManager(() => {})
+    const onSpawned = vi.fn()
+    const result = pm.start({}, onSpawned)
+    expect(result.ok).toBe(false)
+    expect(onSpawned).not.toHaveBeenCalled()
+  })
+
+  it('T3: start without callback still returns { ok: true, pid }', () => {
+    const fakeChild = makeFakeChild(9002)
+    mockSpawn.mockReturnValue(fakeChild as any)
+    const pm = new ProcessManager(() => {})
+    const result = pm.start({})
+    expect(result).toEqual({ ok: true, pid: 9002 })
+  })
+
+  it('T4: onSpawned receives the same pid as result.pid', () => {
+    const fakeChild = makeFakeChild(9003)
+    mockSpawn.mockReturnValue(fakeChild as any)
+    const pm = new ProcessManager(() => {})
+    const receivedPids: number[] = []
+    const result = pm.start({}, (pid) => receivedPids.push(pid))
+    expect(receivedPids).toHaveLength(1)
+    expect(receivedPids[0]).toBe(result.pid)
+  })
+})

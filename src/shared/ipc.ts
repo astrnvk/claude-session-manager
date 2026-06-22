@@ -12,6 +12,12 @@ export const IpcChannels = {
   pipelineStateChanged: 'pipeline:state:changed',
   queueGet: 'queue:get',
   queueChanged: 'queue:changed',
+  pipelinePause: 'pipeline:pause',
+  queueAdd:     'queue:add',
+  queueDelete:  'queue:delete',
+  queueReorder: 'queue:reorder',
+  historyListRuns:    'history:listRuns',
+  historyReadStepLog: 'history:readStepLog',
 } as const
 
 // ---------------------------------------------------------------------------
@@ -76,10 +82,58 @@ export interface QueueState {
 }
 
 // ---------------------------------------------------------------------------
+// Queue mutation payload and result types (Phase 6)
+// ---------------------------------------------------------------------------
+
+export interface QueueAddPayload {
+  model:  'opus' | 'sonnet' | null   // null for shell/plain steps
+  prompt: string                     // user text; main composes the raw line
+  kind:   'model' | 'shell' | 'plain'
+}
+
+export interface QueueDeletePayload {
+  lineNo: number   // physical line number from QueueStep.lineNo
+}
+
+export interface QueueReorderPayload {
+  fromLineNo: number   // lineNo of the step being moved
+  toLineNo:   number   // lineNo of the step at the drop target position
+}
+
+export interface QueueMutationResult {
+  ok:    boolean
+  error?: string
+}
+
+// ---------------------------------------------------------------------------
+// History types (Phase 8)
+// ---------------------------------------------------------------------------
+
+export interface HistoryRun {
+  runId:     string
+  startedAt: string         // ISO 8601 (filename-safe — colons replaced)
+  endedAt:   string | null  // null while a run is in progress
+  exitCode:  number | null
+  stepCount: number         // number of stepNN.log files archived
+}
+
+export interface HistoryReadStepLogRequest {
+  runId:  string
+  stepNo: number
+}
+
+export interface HistoryReadStepLogResult {
+  ok:        boolean
+  content?:  string   // log file contents; may be truncated tail if file > 5MB
+  truncated?: boolean
+  error?:    string
+}
+
+// ---------------------------------------------------------------------------
 // Pipeline state types (owned by main, surfaced to renderer via IPC)
 // ---------------------------------------------------------------------------
 
-export type PipelineStatus = 'idle' | 'running' | 'waiting' | 'done' | 'error'
+export type PipelineStatus = 'idle' | 'running' | 'waiting' | 'stopping' | 'paused' | 'done' | 'error'
 
 export interface PipelineState {
   status: PipelineStatus
@@ -107,4 +161,10 @@ export interface Api {
   onPipelineState: (cb: (state: PipelineState) => void) => () => void
   getQueue: () => Promise<QueueState>
   onQueue: (cb: (state: QueueState) => void) => () => void
+  pausePipeline: () => Promise<PipelineStopResult>
+  queueAdd:     (payload: QueueAddPayload)     => Promise<QueueMutationResult>
+  queueDelete:  (payload: QueueDeletePayload)  => Promise<QueueMutationResult>
+  queueReorder: (payload: QueueReorderPayload) => Promise<QueueMutationResult>
+  listHistoryRuns:    ()                                  => Promise<HistoryRun[]>
+  readHistoryStepLog: (req: HistoryReadStepLogRequest)    => Promise<HistoryReadStepLogResult>
 }

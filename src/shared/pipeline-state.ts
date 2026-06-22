@@ -57,8 +57,14 @@ export function reducePipeline(s: PipelineState, e: ParseEvent, now: number): Pi
     case 'stopping':
       return { ...s, status: 'error', resumeAt: null }
 
+    case 'paused':
+      return { ...s, status: 'paused', current: e.step, resumeAt: null }
+
     case 'exit':
-      if (s.status === 'done' || s.status === 'error') return { ...s, exitCode: e.code }
+      if (s.status === 'done' || s.status === 'error' || s.status === 'paused')
+        return { ...s, exitCode: e.code }
+      if (s.status === 'stopping')
+        return { ...s, status: 'idle', exitCode: e.code, resumeAt: null }
       return e.code === 0
         ? { ...s, status: 'done', exitCode: e.code, resumeAt: null }
         : { ...s, status: 'error', exitCode: e.code, resumeAt: null }

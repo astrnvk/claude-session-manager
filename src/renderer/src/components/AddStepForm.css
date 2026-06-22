@@ -1,0 +1,98 @@
+/* src/renderer/src/components/AddStepForm.css */
+
+.qp-add-form {
+  padding: 8px;
+  border-top: 1px solid #333;
+  background: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.qp-add-form h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.8;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.qp-add-form label {
+  color: #aaa;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.qp-add-form select {
+  background: #252525;
+  color: #ccc;
+  border: 1px solid #444;
+  border-radius: 3px;
+  padding: 2px 4px;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.qp-add-form select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qp-add-form textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 36px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  box-sizing: border-box;
+  background: #252525;
+  color: #ccc;
+  border: 1px solid #444;
+  border-radius: 3px;
+  padding: 4px 6px;
+}
+
+.qp-add-form textarea:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qp-add-form button {
+  align-self: flex-start;
+  background: #2a2a2a;
+  color: #ccc;
+  border: 1px solid #444;
+  border-radius: 3px;
+  padding: 3px 10px;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.qp-add-form button:hover:not(:disabled) {
+  background: #333;
+  border-color: #666;
+}
+
+.qp-add-form button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qp-add-error {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #e06c75;
+}
+
+.qp-add-disabled-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #555;
+  font-style: italic;
+}

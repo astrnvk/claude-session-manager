@@ -9,6 +9,11 @@ import {
   type PipelineExitPayload,
   type PipelineState,
   type QueueState,
+  type QueueAddPayload,
+  type QueueDeletePayload,
+  type QueueReorderPayload,
+  type HistoryRun,
+  type HistoryReadStepLogRequest,
 } from '../shared/ipc'
 
 /** Subscribe to a push channel; strips the raw IpcRendererEvent and returns an unsubscribe fn. */
@@ -46,6 +51,16 @@ const api: Api = {
 
   onQueue: (cb: (state: QueueState) => void) =>
     sub<QueueState>(IpcChannels.queueChanged, cb),
+
+  pausePipeline: () => ipcRenderer.invoke(IpcChannels.pipelinePause),
+
+  queueAdd:     (payload: QueueAddPayload)     => ipcRenderer.invoke(IpcChannels.queueAdd, payload),
+  queueDelete:  (payload: QueueDeletePayload)  => ipcRenderer.invoke(IpcChannels.queueDelete, payload),
+  queueReorder: (payload: QueueReorderPayload) => ipcRenderer.invoke(IpcChannels.queueReorder, payload),
+  listHistoryRuns:    () =>
+    ipcRenderer.invoke(IpcChannels.historyListRuns) as Promise<HistoryRun[]>,
+  readHistoryStepLog: (req: HistoryReadStepLogRequest) =>
+    ipcRenderer.invoke(IpcChannels.historyReadStepLog, req),
 }
 
 if (process.contextIsolated) {

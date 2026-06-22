@@ -9,6 +9,7 @@ export type ParseEvent =
   | { kind: 'limit'; step: number; attempt: number; waitMin: number; resumeHHMM: string }
   | { kind: 'complete' }
   | { kind: 'stopping' }
+  | { kind: 'paused'; step: number }
   | { kind: 'exit'; code: number | null }
 
 // eslint-disable-next-line no-control-regex
@@ -22,6 +23,7 @@ const RE_COMMITTED = /^\s*Committed step (\d+)\./
 const RE_NOCHANGE  = /^\s*Step (\d+) made no file changes/
 const RE_LIMIT     = /^\s*Usage limit hit at step (\d+) \(attempt (\d+)\)\. Waiting (\d+) min, resume ~(\d{2}:\d{2})\./
 const RE_COMPLETE  = /^Pipeline complete\.$/
+const RE_PAUSED    = /^\s*Paused by request before step (\d+)\./
 const RE_STOPPING  = /Stopping\.$/
 
 export function parseLine(raw: string): ParseEvent | null {
@@ -51,6 +53,9 @@ export function parseLine(raw: string): ParseEvent | null {
 
   if (RE_COMPLETE.test(line))
     return { kind: 'complete' }
+
+  if ((m = line.match(RE_PAUSED)))
+    return { kind: 'paused', step: Number(m[1]) }
 
   // RE_STOPPING checked last — unanchored substring match must not shadow RE_COMPLETE
   if (RE_STOPPING.test(line))

@@ -11,6 +11,10 @@ import {
   type PipelineExitPayload,
   type PipelineState,
   type QueueState,
+  type QueueMutationResult,
+  type HistoryRun,
+  type HistoryReadStepLogRequest,
+  type HistoryReadStepLogResult,
 } from './ipc'
 
 describe('IPC contract — channel names', () => {
@@ -52,6 +56,10 @@ describe('IPC contract — channel names', () => {
 
   it('exposes stable queue:changed channel', () => {
     expect(IpcChannels.queueChanged).toBe('queue:changed')
+  })
+
+  it('exposes stable pipeline:pause channel', () => {
+    expect(IpcChannels.pipelinePause).toBe('pipeline:pause')
   })
 })
 
@@ -104,5 +112,55 @@ describe('IPC contract — Api type signatures', () => {
 
   it('onQueue takes a callback and returns an unsubscribe fn', () => {
     expectTypeOf<Api['onQueue']>().toEqualTypeOf<(cb: (s: QueueState) => void) => () => void>()
+  })
+
+  it('pausePipeline returns Promise<PipelineStopResult>', () => {
+    expectTypeOf<Api['pausePipeline']>().toEqualTypeOf<() => Promise<PipelineStopResult>>()
+  })
+
+  it('stopping and paused are assignable to PipelineStatus', () => {
+    expectTypeOf<'stopping'>().toMatchTypeOf<import('./ipc').PipelineStatus>()
+    expectTypeOf<'paused'>().toMatchTypeOf<import('./ipc').PipelineStatus>()
+  })
+})
+
+describe('queue mutation channels', () => {
+  it('queueAdd channel name', () => {
+    expect(IpcChannels.queueAdd).toBe('queue:add')
+  })
+  it('queueDelete channel name', () => {
+    expect(IpcChannels.queueDelete).toBe('queue:delete')
+  })
+  it('queueReorder channel name', () => {
+    expect(IpcChannels.queueReorder).toBe('queue:reorder')
+  })
+  it('Api has queueAdd, queueDelete, queueReorder methods', () => {
+    // Compile-time type check — this test file imports Api; if Api is missing
+    // these methods, tsc will fail on the type assertion below.
+    type HasMethods = {
+      queueAdd:     (payload: import('./ipc').QueueAddPayload)     => Promise<QueueMutationResult>
+      queueDelete:  (payload: import('./ipc').QueueDeletePayload)  => Promise<QueueMutationResult>
+      queueReorder: (payload: import('./ipc').QueueReorderPayload) => Promise<QueueMutationResult>
+    } extends Pick<Api, 'queueAdd' | 'queueDelete' | 'queueReorder'> ? true : false
+    const check: HasMethods = true
+    expect(check).toBe(true)
+  })
+})
+
+describe('history channels', () => {
+  it('historyListRuns channel name', () => {
+    expect(IpcChannels.historyListRuns).toBe('history:listRuns')
+  })
+  it('historyReadStepLog channel name', () => {
+    expect(IpcChannels.historyReadStepLog).toBe('history:readStepLog')
+  })
+  it('Api has listHistoryRuns and readHistoryStepLog methods', () => {
+    // Compile-time type check — if Api is missing these methods, tsc fails here.
+    type HasHistoryMethods = {
+      listHistoryRuns:    ()                                  => Promise<HistoryRun[]>
+      readHistoryStepLog: (req: HistoryReadStepLogRequest)    => Promise<HistoryReadStepLogResult>
+    } extends Pick<Api, 'listHistoryRuns' | 'readHistoryStepLog'> ? true : false
+    const check: HasHistoryMethods = true
+    expect(check).toBe(true)
   })
 })

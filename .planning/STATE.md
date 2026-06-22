@@ -1,3 +1,22 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+current_phase: 10
+status: executing
+stopped_at: "Phase 3 planning complete — 2 plans (03-01..03-02-PLAN.md) + CONTEXT.md, 03-RESEARCH.md, 03-PATTERNS.md, 03-UI-SPEC.md, 03-VALIDATION.md written; verified by gsd-plan-checker (PASS, no blocking issues). RESEARCH-over-PATTERNS reconciliations locked: filename `stdout-parser.ts`, Api method `onPipelineState`, `PipelineState`/`PipelineStatus` in ipc.ts. Next: `/gsd-execute-phase 3` (autopilot step). Pure parser+reducer (src/shared) TDD-unit-tested; StatusBar verified manually (no jsdom env)."
+last_updated: "2026-06-22T12:02:24.378Z"
+last_activity: 2026-06-22
+last_activity_desc: Phase 10 complete
+progress:
+  total_phases: 10
+  completed_phases: 10
+  total_plans: 28
+  completed_plans: 28
+  percent: 100
+current_phase_name: Packaging + Distribution
+---
+
 # Project State
 
 ## Project Reference
@@ -5,21 +24,22 @@
 See: .planning/PROJECT.md (updated 2026-06-21)
 
 **Core value:** See what Claude is doing right now and control it without touching log files or terminals.
-**Current focus:** Phase 4 — QueueStore + QueuePanel (read-only)
+**Current focus:** Phase 05 — pipeline-controls
 
 ## Current Position
 
-Phase: 4 of 10 (QueueStore + QueuePanel — read-only)
-Plan: 2 of 2 planned — **PLANNING COMPLETE, READY TO EXECUTE**
-Status: Planning verified, awaiting execution
-Last activity: 2026-06-21 — Phase 4 planning complete (2 plans, verified by gsd-plan-checker — PASS-WITH-NITS; the lone export-naming nit resolved → all artifacts now consistent on `initialQueueState`). Artifacts: CONTEXT, 04-RESEARCH, 04-PATTERNS, 04-UI-SPEC, 04-VALIDATION (nyquist_compliant), 04-01/04-02-PLAN. Phases 1–3 executed earlier (Phase 3: vitest 81/81, both tsc gates exit 0).
+Phase: 10
+Plan: Not started
+Status: Executing Phase 05
+Last activity: 2026-06-22 — Phase 10 complete
 
 Progress: [███░░░░░░░] ~30% (Phases 1–3 executed; Phase 4 planned, not yet executed)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
+
+- Total plans completed: 17
 - Average duration: — min
 - Total execution time: 0 hours
 
@@ -27,13 +47,20 @@ Progress: [███░░░░░░░] ~30% (Phases 1–3 executed; Phase 4 
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 05 | 4 | - | - |
+| 06 | 3 | - | - |
+| 07 | 3 | - | - |
+| 08 | 3 | - | - |
+| 09 | 2 | - | - |
+| 10 | 2 | - | - |
 
 **Recent Trend:**
+
 - Last 5 plans: —
 - Trend: —
 
 *Updated after each plan completion*
+| Phase 06 P02 | 4 minutes | 4 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -45,6 +72,7 @@ Recent decisions affecting current work:
 - [Roadmap]: Phase ordering is dependency-driven from research — security (Pitfall 4) and tree-kill (Pitfall 1) front-loaded because both are painful/impossible to retrofit.
 - [Roadmap]: Phase 2 is a deliberate validation spike — the entire status model rests on what run.ps1 actually emits live; assumptions here are expensive if wrong.
 - [Roadmap]: Live view tails run.ps1 child stdout (not log files); chokidar log-tailing reserved for History (Phase 8).
+- [Phase ?]: isPipelineRunning injected into QueueStore constructor (default () => false) — enables isolated unit testing without a real ProcessManager
 
 ### Pending Todos
 
@@ -69,6 +97,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-06-21
+Last session: 2026-06-22T10:55:20.212Z
 Stopped at: Phase 3 planning complete — 2 plans (03-01..03-02-PLAN.md) + CONTEXT.md, 03-RESEARCH.md, 03-PATTERNS.md, 03-UI-SPEC.md, 03-VALIDATION.md written; verified by gsd-plan-checker (PASS, no blocking issues). RESEARCH-over-PATTERNS reconciliations locked: filename `stdout-parser.ts`, Api method `onPipelineState`, `PipelineState`/`PipelineStatus` in ipc.ts. Next: `/gsd-execute-phase 3` (autopilot step). Pure parser+reducer (src/shared) TDD-unit-tested; StatusBar verified manually (no jsdom env).
 Resume file: None

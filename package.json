@@ -1,5 +1,6 @@
 {
   "name": "claude-session-manager",
+  "productName": "Claude Session Manager",
   "version": "0.1.0",
   "description": "An Electron application with React and TypeScript",
   "main": "./out/main/index.js",

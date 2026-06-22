@@ -7,6 +7,8 @@ const STATUS_GLYPHS: Record<PipelineStatus, string> = {
   idle: '○',
   running: '●',
   waiting: '●',
+  stopping: '◌',
+  paused: '⏸',
   done: '✓',
   error: '✕',
 }
@@ -15,6 +17,8 @@ const STATUS_LABELS: Record<PipelineStatus, string> = {
   idle: 'IDLE',
   running: 'RUNNING',
   waiting: 'WAITING',
+  stopping: 'STOPPING…',
+  paused: 'PAUSED',
   done: 'DONE',
   error: 'ERROR',
 }
