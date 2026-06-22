@@ -4,6 +4,7 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { IpcChannels, type PipelineLinePayload, type PipelineExitPayload } from '../shared/ipc'
 import { ProcessManager } from './process-manager'
 import { PipelineTracker } from './pipeline-tracker'
+import { QueueStore } from './queue-store'
 import icon from '../../resources/icon.png?asset'
 
 let mainWindow: BrowserWindow | null = null
@@ -12,13 +13,19 @@ function send(channel: string, payload: unknown): void {
   mainWindow?.webContents.send(channel, payload)
   if (channel === IpcChannels.pipelineLine) {
     const p = payload as PipelineLinePayload
-    if (p.stream === 'stdout') tracker.onLine(p.line)
+    if (p.stream === 'stdout') {
+      tracker.onLine(p.line)
+      queueStore.onLine(p.line)
+    }
   } else if (channel === IpcChannels.pipelineExit) {
-    tracker.onExit((payload as PipelineExitPayload).code)
+    const code = (payload as PipelineExitPayload).code
+    tracker.onExit(code)
+    queueStore.onExit(code)
   }
 }
 
 const tracker = new PipelineTracker(send)
+const queueStore = new QueueStore(send)
 const pm = new ProcessManager(send)
 
 function createWindow(): BrowserWindow {
@@ -88,6 +95,8 @@ if (!gotTheLock) {
 
     ipcMain.handle(IpcChannels.pipelineStateGet, () => tracker.get())
 
+    ipcMain.handle(IpcChannels.queueGet, () => queueStore.get())
+
     ipcMain.handle(IpcChannels.pipelineStart, (_event, raw: unknown) => {
       const opts = (raw ?? {}) as Record<string, unknown>
       const dryRun = opts.dryRun === true
@@ -103,6 +112,7 @@ if (!gotTheLock) {
           : undefined
       const gitCommit = opts.gitCommit === true
       tracker.reset()
+      queueStore.reset()
       return pm.start({ dryRun, startAt, workDir, gitCommit })
     })
 

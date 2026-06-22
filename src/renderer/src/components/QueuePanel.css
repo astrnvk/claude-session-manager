@@ -1,0 +1,129 @@
+.qp-root {
+  margin-top: 12px;
+  border: 1px solid #333;
+  border-radius: 4px;
+  overflow: hidden;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.qp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background: #252525;
+  border-bottom: 1px solid #333;
+}
+
+.qp-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.qp-count {
+  font-size: 10px;
+  color: #666;
+}
+
+.qp-list {
+  max-height: 260px;
+  overflow-y: auto;
+  background: #1a1a1a;
+}
+
+.qp-empty {
+  padding: 12px 8px;
+  color: #555;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Non-exec rows (comments, blanks) */
+.qp-row {
+  padding: 1px 8px;
+  line-height: 1.5;
+}
+
+.qp-row--comment {
+  color: #555;
+}
+
+.qp-row--blank {
+  min-height: 6px;
+  padding: 0;
+}
+
+/* Executable rows */
+.qp-row--exec {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 2px 8px;
+  transition: background 0.1s;
+}
+
+.qp-row--running {
+  background: #1e2a1e;
+}
+
+.qp-row--done {
+  opacity: 0.55;
+}
+
+.qp-row--error {
+  background: #2a1a1a;
+}
+
+.qp-row--skipped {
+  opacity: 0.35;
+}
+
+.qp-idx {
+  min-width: 22px;
+  text-align: right;
+  color: #444;
+  flex-shrink: 0;
+}
+
+.qp-glyph {
+  min-width: 12px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.qp-glyph--pending  { color: #555; }
+.qp-glyph--running  { color: #7ec; }
+.qp-glyph--done     { color: #6a9; }
+.qp-glyph--error    { color: #c66; }
+.qp-glyph--skipped  { color: #444; }
+
+.qp-model {
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.qp-model--opus   { background: #2a1f3a; color: #b89cdd; }
+.qp-model--sonnet { background: #1f2a3a; color: #7aaed4; }
+.qp-model--haiku  { background: #1f3a2a; color: #7abda0; }
+
+.qp-display {
+  color: #ccc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.qp-raw {
+  color: #3a3a3a;
+  white-space: pre;
+}

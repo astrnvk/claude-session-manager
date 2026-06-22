@@ -8,6 +8,7 @@ import {
   type PipelineLinePayload,
   type PipelineExitPayload,
   type PipelineState,
+  type QueueState,
 } from '../shared/ipc'
 
 /** Subscribe to a push channel; strips the raw IpcRendererEvent and returns an unsubscribe fn. */
@@ -39,6 +40,12 @@ const api: Api = {
 
   onPipelineState: (cb: (state: PipelineState) => void) =>
     sub<PipelineState>(IpcChannels.pipelineStateChanged, cb),
+
+  getQueue: () =>
+    ipcRenderer.invoke(IpcChannels.queueGet) as Promise<QueueState>,
+
+  onQueue: (cb: (state: QueueState) => void) =>
+    sub<QueueState>(IpcChannels.queueChanged, cb),
 }
 
 if (process.contextIsolated) {

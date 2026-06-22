@@ -10,6 +10,8 @@ export const IpcChannels = {
   pipelineExit: 'pipeline:exit',
   pipelineStateGet: 'pipeline:state:get',
   pipelineStateChanged: 'pipeline:state:changed',
+  queueGet: 'queue:get',
+  queueChanged: 'queue:changed',
 } as const
 
 // ---------------------------------------------------------------------------
@@ -51,6 +53,29 @@ export interface PipelineExitPayload {
 }
 
 // ---------------------------------------------------------------------------
+// Queue types (owned by main, surfaced to renderer via IPC)
+// ---------------------------------------------------------------------------
+
+export type QueueStepKind = 'comment' | 'blank' | 'model' | 'shell' | 'plain'
+export type QueueStepStatus = 'pending' | 'running' | 'done' | 'error' | 'skipped'
+
+export interface QueueStep {
+  lineNo: number
+  raw: string
+  kind: QueueStepKind
+  execIndex: number | null
+  model: string | null
+  display: string
+  status: QueueStepStatus
+}
+
+export interface QueueState {
+  steps: QueueStep[]
+  total: number | null
+  startAt: number | null
+}
+
+// ---------------------------------------------------------------------------
 // Pipeline state types (owned by main, surfaced to renderer via IPC)
 // ---------------------------------------------------------------------------
 
@@ -80,4 +105,6 @@ export interface Api {
   onExit: (cb: (payload: PipelineExitPayload) => void) => () => void
   getPipelineState: () => Promise<PipelineState>
   onPipelineState: (cb: (state: PipelineState) => void) => () => void
+  getQueue: () => Promise<QueueState>
+  onQueue: (cb: (state: QueueState) => void) => () => void
 }
