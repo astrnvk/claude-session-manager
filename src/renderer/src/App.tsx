@@ -4,6 +4,7 @@ import type { PipelineStatus } from '../../shared/ipc'
 import StatusBar from './components/StatusBar'
 import QueuePanel from './components/QueuePanel'
 import Controls from './components/Controls'
+import HistoryPanel from './components/HistoryPanel'
 
 const MAX_BUF = 200_000 // ~200KB — bounds renderer memory (Pitfall 8)
 
@@ -81,6 +82,7 @@ export default function App(): React.JSX.Element {
       <StatusBar />
       <Controls status={pipelineStatus} currentStep={currentStep} />
       <QueuePanel canEdit={canEdit} onRestartFrom={handleRestartFrom} />
+      <HistoryPanel />
       <h1 style={{ fontSize: 18, marginBottom: 8 }}>Claude Session Manager</h1>
       <p style={{ fontSize: 12, color: '#888', margin: '0 0 12px' }}>ping → {pong}</p>
 
