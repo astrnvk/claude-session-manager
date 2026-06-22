@@ -30,6 +30,7 @@ import {
   handleReadStepLog,
 } from './index.history-helpers'
 import { isBoundsValid, makeDebouncedSave, type Bounds } from './window-prefs'
+import { makeResumeToast } from './resume-toast'
 import icon from '../../resources/icon.png?asset'
 
 function validateQueueAdd(raw: unknown): QueueAddPayload {
@@ -89,7 +90,8 @@ function send(channel: string, payload: unknown): void {
   }
 }
 
-const tracker = new PipelineTracker(send)
+const showResumeToast = makeResumeToast({ iconPath: icon })
+const tracker = new PipelineTracker(send, showResumeToast)
 const pm = new ProcessManager(send)
 const queueStore = new QueueStore(send, undefined, () => pm.isRunning())
 
