@@ -11,6 +11,7 @@ import {
   type PipelineExitPayload,
   type PipelineState,
   type QueueState,
+  type QueueMutationResult,
 } from './ipc'
 
 describe('IPC contract — channel names', () => {
@@ -117,5 +118,28 @@ describe('IPC contract — Api type signatures', () => {
   it('stopping and paused are assignable to PipelineStatus', () => {
     expectTypeOf<'stopping'>().toMatchTypeOf<import('./ipc').PipelineStatus>()
     expectTypeOf<'paused'>().toMatchTypeOf<import('./ipc').PipelineStatus>()
+  })
+})
+
+describe('queue mutation channels', () => {
+  it('queueAdd channel name', () => {
+    expect(IpcChannels.queueAdd).toBe('queue:add')
+  })
+  it('queueDelete channel name', () => {
+    expect(IpcChannels.queueDelete).toBe('queue:delete')
+  })
+  it('queueReorder channel name', () => {
+    expect(IpcChannels.queueReorder).toBe('queue:reorder')
+  })
+  it('Api has queueAdd, queueDelete, queueReorder methods', () => {
+    // Compile-time type check — this test file imports Api; if Api is missing
+    // these methods, tsc will fail on the type assertion below.
+    type HasMethods = {
+      queueAdd:     (payload: import('./ipc').QueueAddPayload)     => Promise<QueueMutationResult>
+      queueDelete:  (payload: import('./ipc').QueueDeletePayload)  => Promise<QueueMutationResult>
+      queueReorder: (payload: import('./ipc').QueueReorderPayload) => Promise<QueueMutationResult>
+    } extends Pick<Api, 'queueAdd' | 'queueDelete' | 'queueReorder'> ? true : false
+    const check: HasMethods = true
+    expect(check).toBe(true)
   })
 })

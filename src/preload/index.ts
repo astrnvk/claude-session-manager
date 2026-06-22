@@ -9,6 +9,9 @@ import {
   type PipelineExitPayload,
   type PipelineState,
   type QueueState,
+  type QueueAddPayload,
+  type QueueDeletePayload,
+  type QueueReorderPayload,
 } from '../shared/ipc'
 
 /** Subscribe to a push channel; strips the raw IpcRendererEvent and returns an unsubscribe fn. */
@@ -48,6 +51,10 @@ const api: Api = {
     sub<QueueState>(IpcChannels.queueChanged, cb),
 
   pausePipeline: () => ipcRenderer.invoke(IpcChannels.pipelinePause),
+
+  queueAdd:     (payload: QueueAddPayload)     => ipcRenderer.invoke(IpcChannels.queueAdd, payload),
+  queueDelete:  (payload: QueueDeletePayload)  => ipcRenderer.invoke(IpcChannels.queueDelete, payload),
+  queueReorder: (payload: QueueReorderPayload) => ipcRenderer.invoke(IpcChannels.queueReorder, payload),
 }
 
 if (process.contextIsolated) {

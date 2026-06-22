@@ -13,6 +13,9 @@ export const IpcChannels = {
   queueGet: 'queue:get',
   queueChanged: 'queue:changed',
   pipelinePause: 'pipeline:pause',
+  queueAdd:     'queue:add',
+  queueDelete:  'queue:delete',
+  queueReorder: 'queue:reorder',
 } as const
 
 // ---------------------------------------------------------------------------
@@ -77,6 +80,30 @@ export interface QueueState {
 }
 
 // ---------------------------------------------------------------------------
+// Queue mutation payload and result types (Phase 6)
+// ---------------------------------------------------------------------------
+
+export interface QueueAddPayload {
+  model:  'opus' | 'sonnet' | null   // null for shell/plain steps
+  prompt: string                     // user text; main composes the raw line
+  kind:   'model' | 'shell' | 'plain'
+}
+
+export interface QueueDeletePayload {
+  lineNo: number   // physical line number from QueueStep.lineNo
+}
+
+export interface QueueReorderPayload {
+  fromLineNo: number   // lineNo of the step being moved
+  toLineNo:   number   // lineNo of the step at the drop target position
+}
+
+export interface QueueMutationResult {
+  ok:    boolean
+  error?: string
+}
+
+// ---------------------------------------------------------------------------
 // Pipeline state types (owned by main, surfaced to renderer via IPC)
 // ---------------------------------------------------------------------------
 
@@ -109,4 +136,7 @@ export interface Api {
   getQueue: () => Promise<QueueState>
   onQueue: (cb: (state: QueueState) => void) => () => void
   pausePipeline: () => Promise<PipelineStopResult>
+  queueAdd:     (payload: QueueAddPayload)     => Promise<QueueMutationResult>
+  queueDelete:  (payload: QueueDeletePayload)  => Promise<QueueMutationResult>
+  queueReorder: (payload: QueueReorderPayload) => Promise<QueueMutationResult>
 }
