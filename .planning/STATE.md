@@ -6,14 +6,14 @@ current_phase: 06
 current_phase_name: Queue Editing
 status: executing
 stopped_at: "Phase 3 planning complete — 2 plans (03-01..03-02-PLAN.md) + CONTEXT.md, 03-RESEARCH.md, 03-PATTERNS.md, 03-UI-SPEC.md, 03-VALIDATION.md written; verified by gsd-plan-checker (PASS, no blocking issues). RESEARCH-over-PATTERNS reconciliations locked: filename `stdout-parser.ts`, Api method `onPipelineState`, `PipelineState`/`PipelineStatus` in ipc.ts. Next: `/gsd-execute-phase 3` (autopilot step). Pure parser+reducer (src/shared) TDD-unit-tested; StatusBar verified manually (no jsdom env)."
-last_updated: "2026-06-22T10:26:05.160Z"
+last_updated: "2026-06-22T10:55:28.578Z"
 last_activity: 2026-06-22
 last_activity_desc: Phase 05 complete, transitioned to Phase 06
 progress:
   total_phases: 10
   completed_phases: 5
   total_plans: 18
-  completed_plans: 15
+  completed_plans: 17
   percent: 50
 ---
 
@@ -55,6 +55,7 @@ Progress: [███░░░░░░░] ~30% (Phases 1–3 executed; Phase 4 
 - Trend: —
 
 *Updated after each plan completion*
+| Phase 06 P02 | 4 minutes | 4 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -66,6 +67,7 @@ Recent decisions affecting current work:
 - [Roadmap]: Phase ordering is dependency-driven from research — security (Pitfall 4) and tree-kill (Pitfall 1) front-loaded because both are painful/impossible to retrofit.
 - [Roadmap]: Phase 2 is a deliberate validation spike — the entire status model rests on what run.ps1 actually emits live; assumptions here are expensive if wrong.
 - [Roadmap]: Live view tails run.ps1 child stdout (not log files); chokidar log-tailing reserved for History (Phase 8).
+- [Phase ?]: isPipelineRunning injected into QueueStore constructor (default () => false) — enables isolated unit testing without a real ProcessManager
 
 ### Pending Todos
 
@@ -90,6 +92,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-06-21
+Last session: 2026-06-22T10:55:20.212Z
 Stopped at: Phase 3 planning complete — 2 plans (03-01..03-02-PLAN.md) + CONTEXT.md, 03-RESEARCH.md, 03-PATTERNS.md, 03-UI-SPEC.md, 03-VALIDATION.md written; verified by gsd-plan-checker (PASS, no blocking issues). RESEARCH-over-PATTERNS reconciliations locked: filename `stdout-parser.ts`, Api method `onPipelineState`, `PipelineState`/`PipelineStatus` in ipc.ts. Next: `/gsd-execute-phase 3` (autopilot step). Pure parser+reducer (src/shared) TDD-unit-tested; StatusBar verified manually (no jsdom env).
 Resume file: None

@@ -134,7 +134,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User can reorder steps via drag-and-drop, only when the pipeline is not running
   4. All edits write steps.txt atomically (temp+rename) preserving existing comments and format
 
-**Plans**: TBD
+**Plans**: 2/3 plans executed
+
+- [x] 06-01-PLAN.md
+- [x] 06-02-PLAN.md
+- [ ] 06-03-PLAN.md
+
 **UI hint**: yes
 
 ### Phase 7: Persistence + Orphan Detection
@@ -202,7 +207,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 3. StdoutParser + PipelineState + StatusBar | 0/2 | Planned | - |
 | 4. QueueStore + QueuePanel (read-only) | 0/2 | Planned | - |
 | 5. Pipeline Controls | 4/4 | Complete    | 2026-06-22 |
-| 6. Queue Editing | 0/TBD | Not started | - |
+| 6. Queue Editing | 2/3 | In Progress|  |
 | 7. Persistence + Orphan Detection | 0/TBD | Not started | - |
 | 8. History Panel | 0/TBD | Not started | - |
 | 9. Resume Toast Notification | 0/TBD | Not started | - |

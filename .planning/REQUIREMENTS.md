@@ -12,17 +12,17 @@
 
 ### Pipeline Controls
 
-- [ ] **CTRL-01**: User can start the pipeline (spawns run.ps1 with the configured WorkDir and flags)
-- [ ] **CTRL-02**: User can stop the pipeline (kills the full process tree via `taskkill /PID <pid> /T /F`, not just the immediate child)
-- [ ] **CTRL-03**: User can "pause" — stops the pipeline after the current step completes (not mid-step)
-- [ ] **CTRL-04**: User can restart the pipeline from a specific step (equivalent to `-StartAt N` flag in run.ps1)
+- [x] **CTRL-01**: User can start the pipeline (spawns run.ps1 with the configured WorkDir and flags)
+- [x] **CTRL-02**: User can stop the pipeline (kills the full process tree via `taskkill /PID <pid> /T /F`, not just the immediate child)
+- [x] **CTRL-03**: User can "pause" — stops the pipeline after the current step completes (not mid-step)
+- [x] **CTRL-04**: User can restart the pipeline from a specific step (equivalent to `-StartAt N` flag in run.ps1)
 
 ### Queue Management
 
 - [ ] **QUEUE-01**: User can view all steps from steps.txt with their current statuses displayed
-- [ ] **QUEUE-02**: User can add a new step via a form (select model @opus/@sonnet, enter prompt or shell command)
-- [ ] **QUEUE-03**: User can delete a step from the queue (only when pipeline is not running)
-- [ ] **QUEUE-04**: User can reorder steps via drag-and-drop (only when pipeline is not running)
+- [x] **QUEUE-02**: User can add a new step via a form (select model @opus/@sonnet, enter prompt or shell command)
+- [x] **QUEUE-03**: User can delete a step from the queue (only when pipeline is not running)
+- [x] **QUEUE-04**: User can reorder steps via drag-and-drop (only when pipeline is not running)
 
 ### History
 
@@ -65,14 +65,14 @@
 | MONITOR-03 | Phase 4 | Pending | Per-step status via QueueStore + StateWatcher |
 | MONITOR-04 | Phase 3 | Pending | Status indicator from StdoutParser state machine |
 | MONITOR-05 | Phase 3 | Pending | Rate-limit countdown from parsed stdout |
-| CTRL-01 | Phase 5 | Pending | Start — spawn run.ps1 (ProcessManager from Phase 2) |
-| CTRL-02 | Phase 5 | Pending | Stop — taskkill /T /F tree-kill |
-| CTRL-03 | Phase 5 | Pending | Pause — stop-after-current-step logic |
-| CTRL-04 | Phase 5 | Pending | Restart — -StartAt N flag passthrough |
+| CTRL-01 | Phase 5 | Complete | Start — spawn run.ps1 (ProcessManager from Phase 2) |
+| CTRL-02 | Phase 5 | Complete | Stop — taskkill /T /F tree-kill |
+| CTRL-03 | Phase 5 | Complete | Pause — stop-after-current-step logic |
+| CTRL-04 | Phase 5 | Complete | Restart — -StartAt N flag passthrough |
 | QUEUE-01 | Phase 4 | Pending | steps.txt parse → QueueStore (read-only view) |
-| QUEUE-02 | Phase 6 | Pending | Add via form + steps.txt write |
-| QUEUE-03 | Phase 6 | Pending | Delete, gated on not-running |
-| QUEUE-04 | Phase 6 | Pending | Drag-and-drop reorder |
+| QUEUE-02 | Phase 6 | Complete | Add via form + steps.txt write |
+| QUEUE-03 | Phase 6 | Complete | Delete, gated on not-running |
+| QUEUE-04 | Phase 6 | Complete | Drag-and-drop reorder |
 | HIST-01 | Phase 8 | Pending | Run history list |
 | HIST-02 | Phase 8 | Pending | stepNN.log file reading via chokidar |
 | NOTIF-01 | Phase 9 | Pending | Electron Notification + AUMID on resume |
