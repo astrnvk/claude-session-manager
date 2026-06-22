@@ -13,7 +13,7 @@ This roadmap builds a secure, always-on-top Electron control panel for the exist
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Secure Electron Shell + IPC Skeleton** - Hardened window with typed contextBridge IPC and single-instance lock; no features yet
+- [x] **Phase 1: Secure Electron Shell + IPC Skeleton** - Hardened window with typed contextBridge IPC and single-instance lock; no features yet (completed 2026-06-22)
 - [ ] **Phase 2: ProcessManager + Stdout Passthrough Spike** - Spawn run.ps1 and stream raw stdout live to the UI; empirically validate streaming and encoding
 - [ ] **Phase 3: StdoutParser + PipelineState + StatusBar** - Parse stdout markers into typed state; show current step, progress bar, status indicator, rate-limit countdown
 - [ ] **Phase 4: QueueStore + QueuePanel (read-only)** - Parse steps.txt into a panel with per-step status driven by completion markers
@@ -40,10 +40,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 **Plans**: 4 plans
 
-  - [ ] 01-PLAN-01.md — Scaffold electron-vite React-TS project + Vitest + shared IPC contract
-  - [ ] 01-PLAN-02.md — Harden main: secure webPreferences, always-on-top, single-instance lock, ping handler
-  - [ ] 01-PLAN-03.md — Wire typed window.api.ping (preload + renderer) + CSP
-  - [ ] 01-PLAN-04.md — Runtime security self-check + manual verification checklist
+  - [x] 01-PLAN-01.md — Scaffold electron-vite React-TS project + Vitest + shared IPC contract
+  - [x] 01-PLAN-02.md — Harden main: secure webPreferences, always-on-top, single-instance lock, ping handler
+  - [x] 01-PLAN-03.md — Wire typed window.api.ping (preload + renderer) + CSP
+  - [x] 01-PLAN-04.md — Runtime security self-check + manual verification checklist
 
 ### Phase 2: ProcessManager + Stdout Passthrough Spike
 
