@@ -46,6 +46,8 @@ const api: Api = {
 
   onQueue: (cb: (state: QueueState) => void) =>
     sub<QueueState>(IpcChannels.queueChanged, cb),
+
+  pausePipeline: () => ipcRenderer.invoke(IpcChannels.pipelinePause),
 }
 
 if (process.contextIsolated) {

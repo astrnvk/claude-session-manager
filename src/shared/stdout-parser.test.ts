@@ -74,6 +74,22 @@ describe('parseLine', () => {
     expect(parseLine('Pipeline complete.')).toEqual({ kind: 'complete' })
   })
 
+  it('parses paused marker with step number (V-08)', () => {
+    expect(
+      parseLine('Paused by request before step 5. Resume with: -StartAt 5'),
+    ).toEqual({ kind: 'paused', step: 5 })
+    expect(
+      parseLine('  Paused by request before step 12. Resume with: -StartAt 12'),
+    ).toEqual({ kind: 'paused', step: 12 })
+  })
+
+  it('paused line does NOT parse as stopping — RE_PAUSED wins (V-08 non-collision)', () => {
+    // The resume hint does NOT end with "Stopping." so RE_STOPPING cannot match,
+    // but also RE_PAUSED is checked before RE_STOPPING — confirmed non-collision.
+    const result = parseLine('Paused by request before step 5. Resume with: -StartAt 5')
+    expect(result?.kind).toBe('paused')
+  })
+
   it('strips ANSI escape sequences before matching', () => {
     expect(parseLine('\x1b[32mPipeline complete.\x1b[0m')).toEqual({ kind: 'complete' })
     expect(parseLine('\x1b[1m=== [1/3] @opus task ===\x1b[0m')).toEqual({

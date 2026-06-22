@@ -12,6 +12,7 @@ export const IpcChannels = {
   pipelineStateChanged: 'pipeline:state:changed',
   queueGet: 'queue:get',
   queueChanged: 'queue:changed',
+  pipelinePause: 'pipeline:pause',
 } as const
 
 // ---------------------------------------------------------------------------
@@ -79,7 +80,7 @@ export interface QueueState {
 // Pipeline state types (owned by main, surfaced to renderer via IPC)
 // ---------------------------------------------------------------------------
 
-export type PipelineStatus = 'idle' | 'running' | 'waiting' | 'done' | 'error'
+export type PipelineStatus = 'idle' | 'running' | 'waiting' | 'stopping' | 'paused' | 'done' | 'error'
 
 export interface PipelineState {
   status: PipelineStatus
@@ -107,4 +108,5 @@ export interface Api {
   onPipelineState: (cb: (state: PipelineState) => void) => () => void
   getQueue: () => Promise<QueueState>
   onQueue: (cb: (state: QueueState) => void) => () => void
+  pausePipeline: () => Promise<PipelineStopResult>
 }

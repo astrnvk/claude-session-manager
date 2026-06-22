@@ -53,6 +53,10 @@ describe('IPC contract — channel names', () => {
   it('exposes stable queue:changed channel', () => {
     expect(IpcChannels.queueChanged).toBe('queue:changed')
   })
+
+  it('exposes stable pipeline:pause channel', () => {
+    expect(IpcChannels.pipelinePause).toBe('pipeline:pause')
+  })
 })
 
 describe('IPC contract — Api type signatures', () => {
@@ -104,5 +108,14 @@ describe('IPC contract — Api type signatures', () => {
 
   it('onQueue takes a callback and returns an unsubscribe fn', () => {
     expectTypeOf<Api['onQueue']>().toEqualTypeOf<(cb: (s: QueueState) => void) => () => void>()
+  })
+
+  it('pausePipeline returns Promise<PipelineStopResult>', () => {
+    expectTypeOf<Api['pausePipeline']>().toEqualTypeOf<() => Promise<PipelineStopResult>>()
+  })
+
+  it('stopping and paused are assignable to PipelineStatus', () => {
+    expectTypeOf<'stopping'>().toMatchTypeOf<import('./ipc').PipelineStatus>()
+    expectTypeOf<'paused'>().toMatchTypeOf<import('./ipc').PipelineStatus>()
   })
 })

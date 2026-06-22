@@ -102,6 +102,26 @@ describe('reducePipeline', () => {
     expect(s.exitCode).toBe(0)
   })
 
+  it('paused event sets status:paused and records step (V-09)', () => {
+    const s = reducePipeline(running, { kind: 'paused', step: 5 }, t)
+    expect(s.status).toBe('paused')
+    expect(s.current).toBe(5)
+    expect(s.resumeAt).toBeNull()
+  })
+
+  it('exit 0 from paused stays paused — does not flip to idle/done (V-10)', () => {
+    const paused: PipelineState = { ...running, status: 'paused', resumeAt: null }
+    const s = reducePipeline(paused, { kind: 'exit', code: 0 }, t)
+    expect(s.status).toBe('paused')
+  })
+
+  it('exit non-zero from stopping resolves to idle — stop intent is not an error (V-06)', () => {
+    const stopping: PipelineState = { ...running, status: 'stopping' }
+    const s = reducePipeline(stopping, { kind: 'exit', code: 1 }, t)
+    expect(s.status).toBe('idle')
+    expect(s.exitCode).toBe(1)
+  })
+
   describe('Pitfall 2 — waiting clears on any non-limit event', () => {
     it('step from waiting clears waiting', () => {
       const s = reducePipeline(waiting, { kind: 'step', current: 4, total: 27, task: '@opus foo' }, t)
