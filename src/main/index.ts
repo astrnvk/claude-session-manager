@@ -1,4 +1,4 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, dialog } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import {
@@ -12,6 +12,15 @@ import { PipelineTracker } from './pipeline-tracker'
 import { QueueStore } from './queue-store'
 import { writePauseSentinel, clearPauseSentinel } from './pause-control'
 import { validateStartAt } from './start-opts'
+import {
+  atomicWriteJson,
+  readJsonOrNull,
+  deleteIfExists,
+  lastRunPath,
+  type LastRun,
+} from './persistence'
+import { isPidAlive, killTree } from './orphan-detect'
+import { handleOrphanDetection, handleExitClear } from './index.persistence-helpers'
 import icon from '../../resources/icon.png?asset'
 
 function validateQueueAdd(raw: unknown): QueueAddPayload {
@@ -27,6 +36,12 @@ function validateQueueAdd(raw: unknown): QueueAddPayload {
 }
 
 let mainWindow: BrowserWindow | null = null
+let userDataDir: string | null = null
+
+function lrp(): string {
+  if (userDataDir == null) throw new Error('userDataDir not yet set')
+  return lastRunPath(userDataDir)
+}
 
 function send(channel: string, payload: unknown): void {
   mainWindow?.webContents.send(channel, payload)
@@ -40,6 +55,12 @@ function send(channel: string, payload: unknown): void {
     const code = (payload as PipelineExitPayload).code
     tracker.onExit(code)
     queueStore.onExit(code)
+    // Clear last-run on clean exit (code 0 or null);
+    // keep it on non-zero so a future restart can detect the orphan.
+    handleExitClear(code, {
+      userDataDir: () => userDataDir,
+      deleteLastRun: () => deleteIfExists(lrp()),
+    })
   }
 }
 
@@ -103,7 +124,7 @@ if (!gotTheLock) {
     }
   })
 
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
     electronApp.setAppUserModelId('com.ilya.claude-session-manager')
 
     app.on('browser-window-created', (_, window) => {
@@ -128,7 +149,14 @@ if (!gotTheLock) {
       tracker.reset()
       queueStore.reset()
       const startAt = validateStartAt(opts.startAt, queueStore.get().total)
-      return pm.start({ dryRun, startAt, workDir, gitCommit })
+      return pm.start({ dryRun, startAt, workDir, gitCommit }, (pid) => {
+        atomicWriteJson(lrp(), {
+          pid,
+          startedAt: new Date().toISOString(),
+          startAt: startAt ?? null,
+          workDir: workDir ?? null,
+        } satisfies LastRun)
+      })
     })
 
     ipcMain.handle(IpcChannels.pipelineStop, () => pm.stop())
@@ -165,10 +193,35 @@ if (!gotTheLock) {
       return queueStore.reorder(from, to)
     })
 
+    // Orphan detection — BEFORE createWindow so dialog blocks app startup if needed
+    userDataDir = app.getPath('userData')
+    await handleOrphanDetection({
+      readLastRun: () => readJsonOrNull<LastRun>(lrp()),
+      isPidAlive,
+      showDialog: (pid, startedAt, workDir, startAt) =>
+        dialog.showMessageBoxSync({
+          type: 'warning',
+          title: 'Orphaned pipeline detected',
+          message: `A previous run is still active (PID ${pid}).`,
+          detail: `Started: ${startedAt}\nWorkDir: ${workDir ?? '(default)'}\nStartAt: ${startAt ?? 1}\n\nReattach is not supported in v1 — choose to kill the process tree or ignore.`,
+          buttons: ['Kill tree', 'Ignore'],
+          defaultId: 0,
+          cancelId: 1,
+        }),
+      killTree,
+      deleteLastRun: () => deleteIfExists(lrp()),
+    })
+
     mainWindow = createWindow()
 
-    app.on('before-quit', () => {
-      void pm.stop()
+    let quitting = false
+    app.on('before-quit', async (event) => {
+      if (quitting) return
+      quitting = true
+      event.preventDefault()
+      await pm.stop()
+      if (userDataDir != null) deleteIfExists(lrp())
+      app.exit(0)
     })
 
     app.on('activate', function () {

@@ -50,7 +50,10 @@ export class ProcessManager {
     return this.pid != null
   }
 
-  start(opts: PipelineStartOpts): { ok: boolean; pid?: number; error?: string } {
+  start(
+    opts: PipelineStartOpts,
+    onSpawned?: (pid: number) => void,
+  ): { ok: boolean; pid?: number; error?: string } {
     if (this.pid != null) return { ok: false, error: 'already running' }
     try {
       const child = spawn(POWERSHELL, buildArgs(opts), {
@@ -59,6 +62,7 @@ export class ProcessManager {
         stdio: ['ignore', 'pipe', 'pipe'],
       })
       this.pid = child.pid ?? null
+      if (this.pid != null && onSpawned) onSpawned(this.pid)
       this.attach(child.stdout!, 'stdout')
       this.attach(child.stderr!, 'stderr')
       child.on('close', (code) => {
