@@ -56,6 +56,14 @@ export default function App(): React.JSX.Element {
     if (el) el.scrollTop = el.scrollHeight
   }, [buf])
 
+  // canEdit: true when pipeline is not actively running/waiting/stopping
+  // Includes 'paused' so user can edit queue while paused
+  const canEdit =
+    pipelineStatus === 'idle' ||
+    pipelineStatus === 'done' ||
+    pipelineStatus === 'error' ||
+    pipelineStatus === 'paused'
+
   const handleRestartFrom = useCallback((n: number) => {
     window.api.stopPipeline()
       .then(() =>
@@ -72,7 +80,7 @@ export default function App(): React.JSX.Element {
     <main style={{ fontFamily: 'system-ui', padding: 16 }}>
       <StatusBar />
       <Controls status={pipelineStatus} currentStep={currentStep} />
-      <QueuePanel onRestartFrom={handleRestartFrom} />
+      <QueuePanel canEdit={canEdit} onRestartFrom={handleRestartFrom} />
       <h1 style={{ fontSize: 18, marginBottom: 8 }}>Claude Session Manager</h1>
       <p style={{ fontSize: 12, color: '#888', margin: '0 0 12px' }}>ping → {pong}</p>
 
