@@ -22,7 +22,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 7: Persistence + Orphan Detection** - Survive app restart; detect orphaned run.ps1 trees on launch and offer reattach or kill (completed 2026-06-22)
 - [x] **Phase 8: History Panel** - List past runs and view any past step's stepNN.log (completed 2026-06-22)
 - [x] **Phase 9: Resume Toast Notification** - Windows toast fired when the pipeline auto-resumes after a rate-limit wait (completed 2026-06-22)
-- [ ] **Phase 10: Packaging + Distribution** - electron-builder NSIS installer with AUMID; clean-machine verified
+- [x] **Phase 10: Packaging + Distribution** - electron-builder NSIS installer with AUMID; clean-machine verified (completed 2026-06-22)
 
 ## Phase Details
 
@@ -205,7 +205,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. The installed shortcut carries the AUMID so resume toasts work in the packaged build (verified packaged, not just in dev)
   3. Native modules and resources resolve correctly in the asar-packaged app (no missing-file or path errors)
 
-**Plans**: TBD
+**Plans**: 2/2 plans complete
+
+- [x] 10-01-PLAN.md
+- [x] 10-02-PLAN.md
 
 ## Progress
 
@@ -223,4 +226,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 7. Persistence + Orphan Detection | 3/3 | Complete    | 2026-06-22 |
 | 8. History Panel | 3/3 | Complete    | 2026-06-22 |
 | 9. Resume Toast Notification | 2/2 | Complete    | 2026-06-22 |
-| 10. Packaging + Distribution | 0/TBD | Not started | - |
+| 10. Packaging + Distribution | 2/2 | Complete    | 2026-06-22 |

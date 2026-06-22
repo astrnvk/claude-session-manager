@@ -1,6 +1,6 @@
-# csm-scaffold
+# Claude Session Manager
 
-An Electron application with React and TypeScript
+An always-on-top Electron control panel for the `run.ps1` + `steps.txt` autopilot pipeline.
 
 ## Recommended IDE Setup
 

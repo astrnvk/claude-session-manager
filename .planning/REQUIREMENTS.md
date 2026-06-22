@@ -26,12 +26,12 @@
 
 ### History
 
-- [ ] **HIST-01**: User can see a list of past pipeline runs
-- [ ] **HIST-02**: User can view the log of any past step from a previous run (reads stepNN.log files)
+- [x] **HIST-01**: User can see a list of past pipeline runs
+- [x] **HIST-02**: User can view the log of any past step from a previous run (reads stepNN.log files)
 
 ### Notifications
 
-- [ ] **NOTIF-01**: User receives a Windows toast notification when the pipeline resumes after a rate-limit wait
+- [x] **NOTIF-01**: User receives a Windows toast notification when the pipeline resumes after a rate-limit wait
 
 ---
 
@@ -73,8 +73,8 @@
 | QUEUE-02 | Phase 6 | Complete | Add via form + steps.txt write |
 | QUEUE-03 | Phase 6 | Complete | Delete, gated on not-running |
 | QUEUE-04 | Phase 6 | Complete | Drag-and-drop reorder |
-| HIST-01 | Phase 8 | Pending | Run history list |
-| HIST-02 | Phase 8 | Pending | stepNN.log file reading via chokidar |
-| NOTIF-01 | Phase 9 | Pending | Electron Notification + AUMID on resume |
+| HIST-01 | Phase 8 | Complete | Run history list |
+| HIST-02 | Phase 8 | Complete | stepNN.log file reading via chokidar |
+| NOTIF-01 | Phase 9 | Complete | Electron Notification + AUMID on resume |
 
 **Coverage:** 16/16 v1 requirements mapped to exactly one phase — no orphans, no duplicates. Phases 1 (secure shell), 7 (persistence/orphan detection), and 10 (packaging/distribution) are foundation/resilience phases with no user-facing requirement but are load-bearing for the rest.
