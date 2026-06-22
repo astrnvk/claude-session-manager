@@ -1,3 +1,22 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+current_phase: 06
+current_phase_name: Queue Editing
+status: executing
+stopped_at: "Phase 3 planning complete — 2 plans (03-01..03-02-PLAN.md) + CONTEXT.md, 03-RESEARCH.md, 03-PATTERNS.md, 03-UI-SPEC.md, 03-VALIDATION.md written; verified by gsd-plan-checker (PASS, no blocking issues). RESEARCH-over-PATTERNS reconciliations locked: filename `stdout-parser.ts`, Api method `onPipelineState`, `PipelineState`/`PipelineStatus` in ipc.ts. Next: `/gsd-execute-phase 3` (autopilot step). Pure parser+reducer (src/shared) TDD-unit-tested; StatusBar verified manually (no jsdom env)."
+last_updated: "2026-06-22T10:26:05.160Z"
+last_activity: 2026-06-22
+last_activity_desc: Phase 05 complete, transitioned to Phase 06
+progress:
+  total_phases: 10
+  completed_phases: 5
+  total_plans: 18
+  completed_plans: 15
+  percent: 50
+---
+
 # Project State
 
 ## Project Reference
@@ -5,21 +24,22 @@
 See: .planning/PROJECT.md (updated 2026-06-21)
 
 **Core value:** See what Claude is doing right now and control it without touching log files or terminals.
-**Current focus:** Phase 4 — QueueStore + QueuePanel (read-only)
+**Current focus:** Phase 05 — pipeline-controls
 
 ## Current Position
 
-Phase: 4 of 10 (QueueStore + QueuePanel — read-only)
-Plan: 2 of 2 planned — **PLANNING COMPLETE, READY TO EXECUTE**
-Status: Planning verified, awaiting execution
-Last activity: 2026-06-21 — Phase 4 planning complete (2 plans, verified by gsd-plan-checker — PASS-WITH-NITS; the lone export-naming nit resolved → all artifacts now consistent on `initialQueueState`). Artifacts: CONTEXT, 04-RESEARCH, 04-PATTERNS, 04-UI-SPEC, 04-VALIDATION (nyquist_compliant), 04-01/04-02-PLAN. Phases 1–3 executed earlier (Phase 3: vitest 81/81, both tsc gates exit 0).
+Phase: 06 — Queue Editing
+Plan: Not started
+Status: Executing Phase 05
+Last activity: 2026-06-22 — Phase 05 complete, transitioned to Phase 06
 
 Progress: [███░░░░░░░] ~30% (Phases 1–3 executed; Phase 4 planned, not yet executed)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
+
+- Total plans completed: 4
 - Average duration: — min
 - Total execution time: 0 hours
 
@@ -27,9 +47,10 @@ Progress: [███░░░░░░░] ~30% (Phases 1–3 executed; Phase 4 
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 05 | 4 | - | - |
 
 **Recent Trend:**
+
 - Last 5 plans: —
 - Trend: —
 
