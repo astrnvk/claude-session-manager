@@ -46,6 +46,10 @@ export class ProcessManager {
 
   constructor(private readonly send: SendFn) {}
 
+  isRunning(): boolean {
+    return this.pid != null
+  }
+
   start(opts: PipelineStartOpts): { ok: boolean; pid?: number; error?: string } {
     if (this.pid != null) return { ok: false, error: 'already running' }
     try {

@@ -1,13 +1,30 @@
 import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import { IpcChannels, type PipelineLinePayload, type PipelineExitPayload } from '../shared/ipc'
+import {
+  IpcChannels,
+  type PipelineLinePayload,
+  type PipelineExitPayload,
+  type QueueAddPayload,
+} from '../shared/ipc'
 import { ProcessManager } from './process-manager'
 import { PipelineTracker } from './pipeline-tracker'
 import { QueueStore } from './queue-store'
 import { writePauseSentinel, clearPauseSentinel } from './pause-control'
 import { validateStartAt } from './start-opts'
 import icon from '../../resources/icon.png?asset'
+
+function validateQueueAdd(raw: unknown): QueueAddPayload {
+  if (typeof raw !== 'object' || raw === null) throw new Error('invalid payload')
+  const p = raw as Record<string, unknown>
+  const kind = p.kind
+  if (kind !== 'model' && kind !== 'shell' && kind !== 'plain') throw new Error('invalid kind')
+  const model = kind === 'model' ? p.model : null
+  if (kind === 'model' && model !== 'opus' && model !== 'sonnet') throw new Error('invalid model')
+  const prompt = typeof p.prompt === 'string' ? p.prompt.trim() : ''
+  if (!prompt) throw new Error('prompt required')
+  return { kind, model: model as 'opus' | 'sonnet' | null, prompt }
+}
 
 let mainWindow: BrowserWindow | null = null
 
@@ -27,8 +44,8 @@ function send(channel: string, payload: unknown): void {
 }
 
 const tracker = new PipelineTracker(send)
-const queueStore = new QueueStore(send)
 const pm = new ProcessManager(send)
+const queueStore = new QueueStore(send, undefined, () => pm.isRunning())
 
 function createWindow(): BrowserWindow {
   const win = new BrowserWindow({
@@ -123,6 +140,29 @@ if (!gotTheLock) {
       } catch (error) {
         return { ok: false, error: String(error) }
       }
+    })
+
+    ipcMain.handle(IpcChannels.queueAdd, (_event, raw: unknown) => {
+      try {
+        return queueStore.add(validateQueueAdd(raw))
+      } catch (e) {
+        return { ok: false, error: String(e) }
+      }
+    })
+
+    ipcMain.handle(IpcChannels.queueDelete, (_event, raw: unknown) => {
+      const p = raw as Record<string, unknown>
+      const lineNo = typeof p?.lineNo === 'number' ? Math.floor(p.lineNo) : -1
+      if (lineNo < 1) return { ok: false, error: 'invalid lineNo' }
+      return queueStore.delete(lineNo)
+    })
+
+    ipcMain.handle(IpcChannels.queueReorder, (_event, raw: unknown) => {
+      const p = raw as Record<string, unknown>
+      const from = typeof p?.fromLineNo === 'number' ? Math.floor(p.fromLineNo) : -1
+      const to   = typeof p?.toLineNo   === 'number' ? Math.floor(p.toLineNo)   : -1
+      if (from < 1 || to < 1) return { ok: false, error: 'invalid lineNo' }
+      return queueStore.reorder(from, to)
     })
 
     mainWindow = createWindow()
