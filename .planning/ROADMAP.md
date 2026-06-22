@@ -19,7 +19,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 4: QueueStore + QueuePanel (read-only)** - Parse steps.txt into a panel with per-step status driven by completion markers
 - [x] **Phase 5: Pipeline Controls** - Start, Stop (tree-kill), Pause (stop-after-current), and Restart-from-step N (completed 2026-06-22)
 - [x] **Phase 6: Queue Editing** - Form-based add, delete, and drag-and-drop reorder with lossless steps.txt writes (only when not running) (completed 2026-06-22)
-- [ ] **Phase 7: Persistence + Orphan Detection** - Survive app restart; detect orphaned run.ps1 trees on launch and offer reattach or kill
+- [x] **Phase 7: Persistence + Orphan Detection** - Survive app restart; detect orphaned run.ps1 trees on launch and offer reattach or kill (completed 2026-06-22)
 - [ ] **Phase 8: History Panel** - List past runs and view any past step's stepNN.log
 - [ ] **Phase 9: Resume Toast Notification** - Windows toast fired when the pipeline auto-resumes after a rate-limit wait
 - [ ] **Phase 10: Packaging + Distribution** - electron-builder NSIS installer with AUMID; clean-machine verified
@@ -153,7 +153,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. On launch, the app detects an orphaned run.ps1 process tree from a prior session and offers to reattach (tail state) or stop it
   3. Closing the window does not silently leave claude/node grandchildren running
 
-**Plans**: TBD
+**Plans**: 3/3 plans complete
+
+- [x] 07-01-PLAN.md
+- [x] 07-02-PLAN.md
+- [x] 07-03-PLAN.md
 
 ### Phase 8: History Panel
 
@@ -208,7 +212,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 4. QueueStore + QueuePanel (read-only) | 0/2 | Planned | - |
 | 5. Pipeline Controls | 4/4 | Complete    | 2026-06-22 |
 | 6. Queue Editing | 3/3 | Complete    | 2026-06-22 |
-| 7. Persistence + Orphan Detection | 0/TBD | Not started | - |
+| 7. Persistence + Orphan Detection | 3/3 | Complete    | 2026-06-22 |
 | 8. History Panel | 0/TBD | Not started | - |
 | 9. Resume Toast Notification | 0/TBD | Not started | - |
 | 10. Packaging + Distribution | 0/TBD | Not started | - |
