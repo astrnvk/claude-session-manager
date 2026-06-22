@@ -1,3 +1,38 @@
+---
+phase: 05-pipeline-controls
+plan: "03"
+subsystem: main-process-backend
+status: complete
+tags: [ipc, validation, security, asvs, pause-sentinel]
+dependency_graph:
+  requires: [05-01, 05-02]
+  provides: [validateStartAt, pipeline:pause-handler, stale-PAUSE-clear]
+  affects: [src/main/index.ts, src/preload/index.ts]
+tech_stack:
+  added: []
+  patterns:
+    - Pure function validator extracted to separate module (start-opts.ts)
+    - IPC handler with try/catch returning {ok, error} shape
+    - vi.mock(node:fs) + mocked wiring tests mirroring process-manager.test.ts
+key_files:
+  created:
+    - src/main/start-opts.ts
+    - src/main/start-opts.test.ts
+    - src/main/index.pause.test.ts
+  modified:
+    - src/main/index.ts
+    - src/preload/index.ts
+decisions:
+  - validateStartAt uses Number.isInteger (rejects NaN/Infinity/floats atomically) rather than Math.floor+isFinite
+  - validateStartAt called AFTER queueStore.reset() so total reflects the freshly-loaded steps.txt count
+  - index.pause.test.ts tests wiring by importing pause-control directly to avoid Electron bootstrap side-effects
+metrics:
+  completed_date: "2026-06-22"
+  task_count: 3
+  test_count: 24
+  files_changed: 5
+---
+
 # Plan 05-03 Summary — Main Backend Wiring
 
 **Executed:** 2026-06-22
