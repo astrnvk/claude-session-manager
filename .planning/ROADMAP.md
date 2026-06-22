@@ -21,7 +21,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 6: Queue Editing** - Form-based add, delete, and drag-and-drop reorder with lossless steps.txt writes (only when not running) (completed 2026-06-22)
 - [x] **Phase 7: Persistence + Orphan Detection** - Survive app restart; detect orphaned run.ps1 trees on launch and offer reattach or kill (completed 2026-06-22)
 - [x] **Phase 8: History Panel** - List past runs and view any past step's stepNN.log (completed 2026-06-22)
-- [ ] **Phase 9: Resume Toast Notification** - Windows toast fired when the pipeline auto-resumes after a rate-limit wait
+- [x] **Phase 9: Resume Toast Notification** - Windows toast fired when the pipeline auto-resumes after a rate-limit wait (completed 2026-06-22)
 - [ ] **Phase 10: Packaging + Distribution** - electron-builder NSIS installer with AUMID; clean-machine verified
 
 ## Phase Details
@@ -189,7 +189,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. The toast fires from the main process on the parser's LimitHit→Running transition (not duplicated, not missed)
   3. AUMID is set via app.setAppUserModelId so the toast displays with correct app identity
 
-**Plans**: TBD
+**Plans**: 2/2 plans complete
+
+- [x] 09-01-PLAN.md
+- [x] 09-02-PLAN.md
 
 ### Phase 10: Packaging + Distribution
 
@@ -219,5 +222,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 6. Queue Editing | 3/3 | Complete    | 2026-06-22 |
 | 7. Persistence + Orphan Detection | 3/3 | Complete    | 2026-06-22 |
 | 8. History Panel | 3/3 | Complete    | 2026-06-22 |
-| 9. Resume Toast Notification | 0/TBD | Not started | - |
+| 9. Resume Toast Notification | 2/2 | Complete    | 2026-06-22 |
 | 10. Packaging + Distribution | 0/TBD | Not started | - |
