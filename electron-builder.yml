@@ -1,5 +1,5 @@
-appId: com.electron.app
-productName: csm-scaffold
+appId: com.ilya.claude-session-manager
+productName: Claude Session Manager
 directories:
   buildResources: build
 files:
@@ -9,15 +9,18 @@ files:
   - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
   - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
   - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!{.planning,.planning/**}'
 asarUnpack:
   - resources/**
 win:
-  executableName: csm-scaffold
+  executableName: claude-session-manager
 nsis:
   artifactName: ${name}-${version}-setup.${ext}
-  shortcutName: ${productName}
-  uninstallDisplayName: ${productName}
+  shortcutName: Claude Session Manager
+  uninstallDisplayName: Claude Session Manager
   createDesktopShortcut: always
+  oneClick: false
+  perMachine: false
 mac:
   entitlementsInherit: build/entitlements.mac.plist
   extendInfo:
@@ -33,7 +36,7 @@ linux:
     - AppImage
     - snap
     - deb
-  maintainer: electronjs.org
+  maintainer: ilya
   category: Utility
 appImage:
   artifactName: ${name}-${version}.${ext}
