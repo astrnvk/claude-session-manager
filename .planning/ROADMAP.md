@@ -91,7 +91,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. User can stop the pipeline and the full process tree is terminated (claude/node grandchildren included, via taskkill /T /F) with no orphans left running
   3. User can "pause" so the pipeline stops after the current step completes (not mid-step), with UI copy stating mid-step pause is infeasible
   4. User can restart the pipeline from a chosen step (equivalent to -StartAt N)
-**Plans**: TBD
+**Plans**: 4 plans (3 waves)
+  - [ ] 05-01-PLAN.md — [Wave 1] Shared contract + parser + reducer: widen PipelineStatus (stopping/paused), pipeline:pause channel + pausePipeline Api, RE_PAUSED + paused ParseEvent, reducePipeline paused case + exit-after-pause + stopping-intent guards (CTRL-02, CTRL-03)
+  - [ ] 05-02-PLAN.md — [Wave 1] run.ps1 between-steps PAUSE sentinel check (3-line additive) + pause-control.ts (hardcoded-path writePauseSentinel/clearPauseSentinel) (CTRL-03)
+  - [ ] 05-03-PLAN.md — [Wave 2] Main backend: validateStartAt (1..total, ASVS V5.1) + pipeline:pause handler + stale-PAUSE clear on start + pausePipeline preload (CTRL-01, CTRL-03, CTRL-04)
+  - [ ] 05-04-PLAN.md — [Wave 3] Renderer: Controls.tsx/.css (Start/Stop/Pause/Restart, inline confirm, pause banner), StatusBar stopping/paused, App real-Start fix, QueuePanel onRestartFrom ↻ + live-verify checkpoint (CTRL-01..04)
 **UI hint**: yes
 
 ### Phase 6: Queue Editing
@@ -158,7 +162,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 2. ProcessManager + Stdout Passthrough Spike | 0/3 | Not started | - |
 | 3. StdoutParser + PipelineState + StatusBar | 0/2 | Planned | - |
 | 4. QueueStore + QueuePanel (read-only) | 0/2 | Planned | - |
-| 5. Pipeline Controls | 0/TBD | Not started | - |
+| 5. Pipeline Controls | 0/4 | Planned | - |
 | 6. Queue Editing | 0/TBD | Not started | - |
 | 7. Persistence + Orphan Detection | 0/TBD | Not started | - |
 | 8. History Panel | 0/TBD | Not started | - |
