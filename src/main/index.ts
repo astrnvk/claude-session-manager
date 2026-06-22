@@ -1,4 +1,4 @@
-import { app, shell, BrowserWindow, ipcMain, dialog } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, dialog, screen } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import {
@@ -17,10 +17,13 @@ import {
   readJsonOrNull,
   deleteIfExists,
   lastRunPath,
+  prefsPath,
   type LastRun,
+  type Prefs,
 } from './persistence'
 import { isPidAlive, killTree } from './orphan-detect'
 import { handleOrphanDetection, handleExitClear } from './index.persistence-helpers'
+import { isBoundsValid, makeDebouncedSave, type Bounds } from './window-prefs'
 import icon from '../../resources/icon.png?asset'
 
 function validateQueueAdd(raw: unknown): QueueAddPayload {
@@ -68,10 +71,30 @@ const tracker = new PipelineTracker(send)
 const pm = new ProcessManager(send)
 const queueStore = new QueueStore(send, undefined, () => pm.isRunning())
 
-function createWindow(): BrowserWindow {
+function createWindow(savedBounds?: Bounds): BrowserWindow {
+  // Validate saved bounds against connected displays.
+  // Accept bounds that have ANY overlap with a workArea — a window partially
+  // on a secondary monitor is fine; only reject if fully off all displays.
+  let usable: Bounds | null = null
+  if (savedBounds && isBoundsValid(savedBounds)) {
+    const displays = screen.getAllDisplays()
+    const fits = displays.some((d) => {
+      const wa = d.workArea
+      return (
+        savedBounds.x + savedBounds.width > wa.x &&
+        savedBounds.y + savedBounds.height > wa.y &&
+        savedBounds.x < wa.x + wa.width &&
+        savedBounds.y < wa.y + wa.height
+      )
+    })
+    if (fits) usable = savedBounds
+  }
+
   const win = new BrowserWindow({
-    width: 420,
-    height: 640,
+    width:  usable?.width  ?? 420,
+    height: usable?.height ?? 640,
+    x:      usable?.x,
+    y:      usable?.y,
     minWidth: 360,
     minHeight: 480,
     title: 'Claude Session Manager',
@@ -106,6 +129,21 @@ function createWindow(): BrowserWindow {
     win.loadURL(process.env['ELECTRON_RENDERER_URL'])
   } else {
     win.loadFile(join(__dirname, '../renderer/index.html'))
+  }
+
+  // Debounced save on move/resize; direct save on close to capture exact position.
+  if (userDataDir != null) {
+    const save = makeDebouncedSave(userDataDir)
+    const persist = (): void => save(win.getBounds() as Bounds)
+    win.on('move', persist)
+    win.on('resize', persist)
+    // Bypass debounce on close — write directly so position is captured even
+    // if the window is closed before the debounce timer fires.
+    win.on('close', () => {
+      try {
+        atomicWriteJson(prefsPath(userDataDir!), { windowBounds: win.getBounds() } satisfies Prefs)
+      } catch { /* ignore close-time errors */ }
+    })
   }
 
   return win
@@ -212,7 +250,11 @@ if (!gotTheLock) {
       deleteLastRun: () => deleteIfExists(lrp()),
     })
 
-    mainWindow = createWindow()
+    // Load saved window position AFTER orphan handling, BEFORE createWindow
+    const prefs = readJsonOrNull<Prefs>(prefsPath(userDataDir))
+    const savedBounds = prefs?.windowBounds
+
+    mainWindow = createWindow(savedBounds)
 
     let quitting = false
     app.on('before-quit', async (event) => {
