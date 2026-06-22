@@ -5,6 +5,8 @@ import { IpcChannels, type PipelineLinePayload, type PipelineExitPayload } from 
 import { ProcessManager } from './process-manager'
 import { PipelineTracker } from './pipeline-tracker'
 import { QueueStore } from './queue-store'
+import { writePauseSentinel, clearPauseSentinel } from './pause-control'
+import { validateStartAt } from './start-opts'
 import icon from '../../resources/icon.png?asset'
 
 let mainWindow: BrowserWindow | null = null
@@ -100,23 +102,28 @@ if (!gotTheLock) {
     ipcMain.handle(IpcChannels.pipelineStart, (_event, raw: unknown) => {
       const opts = (raw ?? {}) as Record<string, unknown>
       const dryRun = opts.dryRun === true
-      const startAt =
-        typeof opts.startAt === 'number' &&
-        Number.isFinite(opts.startAt) &&
-        opts.startAt > 0
-          ? Math.floor(opts.startAt)
-          : undefined
       const workDir =
         typeof opts.workDir === 'string' && opts.workDir.length > 0
           ? opts.workDir
           : undefined
       const gitCommit = opts.gitCommit === true
+      clearPauseSentinel()
       tracker.reset()
       queueStore.reset()
+      const startAt = validateStartAt(opts.startAt, queueStore.get().total)
       return pm.start({ dryRun, startAt, workDir, gitCommit })
     })
 
     ipcMain.handle(IpcChannels.pipelineStop, () => pm.stop())
+
+    ipcMain.handle(IpcChannels.pipelinePause, () => {
+      try {
+        writePauseSentinel()
+        return { ok: true }
+      } catch (error) {
+        return { ok: false, error: String(error) }
+      }
+    })
 
     mainWindow = createWindow()
 
