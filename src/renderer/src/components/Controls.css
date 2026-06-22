@@ -1,0 +1,90 @@
+/* src/renderer/src/components/Controls.css */
+.ctl-root {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: var(--sb-surface, #202127);
+  border-bottom: 1px solid var(--sb-border, #32363f);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, 'Courier New', monospace;
+  font-size: 12px;
+}
+
+.ctl-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--sb-border, #32363f);
+  border-radius: 4px;
+  background: #2a3140;
+  color: var(--sb-text, rgba(255, 255, 245, 0.86));
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background 0.1s;
+}
+
+.ctl-btn:hover:not(:disabled) {
+  background: #32363f;
+}
+
+.ctl-btn:focus-visible {
+  outline: 2px solid var(--sb-accent, #58a6ff);
+  outline-offset: 2px;
+}
+
+.ctl-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ctl-btn--primary {
+  color: var(--sb-status-running, #3fb950);
+  border-color: var(--sb-status-running, #3fb950);
+}
+
+.ctl-btn--primary:hover:not(:disabled) {
+  background: rgba(63, 185, 80, 0.1);
+}
+
+.ctl-btn--danger {
+  color: var(--sb-status-error, #f85149);
+  border-color: var(--sb-status-error, #f85149);
+}
+
+.ctl-btn--danger:hover:not(:disabled) {
+  background: rgba(248, 81, 73, 0.1);
+}
+
+.ctl-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(227, 179, 65, 0.12);
+  color: var(--sb-status-waiting, #e3b341);
+  font-size: 11px;
+}
+
+.ctl-banner--confirm {
+  background: rgba(248, 81, 73, 0.10);
+  color: var(--sb-status-error, #f85149);
+}
+
+.ctl-banner--paused {
+  background: rgba(227, 179, 65, 0.12);
+  color: var(--sb-status-waiting, #e3b341);
+}
+
+.ctl-dismiss,
+.ctl-link {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  text-decoration: underline;
+}

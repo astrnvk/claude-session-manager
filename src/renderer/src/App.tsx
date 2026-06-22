@@ -1,7 +1,9 @@
 // src/renderer/src/App.tsx
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { PipelineStatus } from '../../shared/ipc'
 import StatusBar from './components/StatusBar'
 import QueuePanel from './components/QueuePanel'
+import Controls from './components/Controls'
 
 const MAX_BUF = 200_000 // ~200KB — bounds renderer memory (Pitfall 8)
 
@@ -12,7 +14,8 @@ function cap(s: string): string {
 export default function App(): React.JSX.Element {
   const [pong, setPong] = useState('…')
   const [buf, setBuf] = useState('')
-  const [status, setStatus] = useState('idle')
+  const [pipelineStatus, setPipelineStatus] = useState<PipelineStatus>('idle')
+  const [currentStep, setCurrentStep] = useState<number | null>(null)
   const preRef = useRef<HTMLPreElement>(null)
 
   // Subscribe to stdout and exit events for the live pane
@@ -20,14 +23,26 @@ export default function App(): React.JSX.Element {
     const offStdout = window.api.onStdout(({ text }) => {
       setBuf((b) => cap(b + text))
     })
-    const offExit = window.api.onExit(({ code }) => {
-      setBuf((b) => cap(b + `\n[process exited: ${code}]\n`))
-      setStatus('idle')
+    const offExit = window.api.onExit(() => {
+      setBuf((b) => cap(b + '\n[process exited]\n'))
     })
     return () => {
       offStdout()
       offExit()
     }
+  }, [])
+
+  // Subscribe to typed pipeline state for Controls
+  useEffect(() => {
+    window.api.getPipelineState().then((s) => {
+      setPipelineStatus(s.status)
+      setCurrentStep(s.current)
+    }).catch(() => {})
+    const unsub = window.api.onPipelineState((s) => {
+      setPipelineStatus(s.status)
+      setCurrentStep(s.current)
+    })
+    return unsub
   }, [])
 
   // Ping sanity check
@@ -41,43 +56,25 @@ export default function App(): React.JSX.Element {
     if (el) el.scrollTop = el.scrollHeight
   }, [buf])
 
-  const handleSpawn = useCallback(() => {
-    setBuf('')
-    setStatus('starting…')
-    window.api
-      .startPipeline({ dryRun: true })
-      .then(({ ok, pid, error }) => {
-        setStatus(ok ? `running (pid ${pid})` : `error: ${error}`)
-      })
-      .catch((e) => setStatus('error: ' + String(e)))
-  }, [])
-
-  const handleStop = useCallback(() => {
-    setStatus('stopping…')
-    window.api
-      .stopPipeline()
-      .then(({ ok, error }) => {
-        setStatus(ok ? 'stopped' : `stop error: ${error}`)
-      })
-      .catch((e) => setStatus('stop error: ' + String(e)))
+  const handleRestartFrom = useCallback((n: number) => {
+    window.api.stopPipeline()
+      .then(() =>
+        window.api.startPipeline({
+          workDir: 'D:\\coding\\claude-session-manager',
+          gitCommit: true,
+          startAt: n,
+        })
+      )
+      .catch(() => {})
   }, [])
 
   return (
     <main style={{ fontFamily: 'system-ui', padding: 16 }}>
       <StatusBar />
-      <QueuePanel />
+      <Controls status={pipelineStatus} currentStep={currentStep} />
+      <QueuePanel onRestartFrom={handleRestartFrom} />
       <h1 style={{ fontSize: 18, marginBottom: 8 }}>Claude Session Manager</h1>
       <p style={{ fontSize: 12, color: '#888', margin: '0 0 12px' }}>ping → {pong}</p>
-
-      <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
-        <button onClick={handleSpawn} style={{ padding: '4px 12px' }}>
-          Spawn (DryRun)
-        </button>
-        <button onClick={handleStop} style={{ padding: '4px 12px' }}>
-          Stop
-        </button>
-        <span style={{ fontSize: 12, color: '#555', alignSelf: 'center' }}>{status}</span>
-      </div>
 
       <pre
         ref={preRef}

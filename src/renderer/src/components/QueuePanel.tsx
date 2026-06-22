@@ -13,12 +13,18 @@ const STATUS_GLYPH: Record<QueueStepStatus, string> = {
   skipped:  '–',
 }
 
-function StepRow({ step }: { step: QueueStep }): React.JSX.Element {
+function StepRow({
+  step,
+  onRestartFrom,
+}: {
+  step: QueueStep
+  onRestartFrom?: (n: number) => void
+}): React.JSX.Element {
   const isExec = step.execIndex != null
   if (!isExec) {
     return (
       <div className={`qp-row qp-row--${step.kind}`}>
-        <span className="qp-raw">{step.raw || ' '}</span>
+        <span className="qp-raw">{step.raw || ' '}</span>
       </div>
     )
   }
@@ -39,11 +45,25 @@ function StepRow({ step }: { step: QueueStep }): React.JSX.Element {
         </span>
       )}
       <span className="qp-display">{step.display}</span>
+      {onRestartFrom != null && step.execIndex != null && (
+        <button
+          className="qp-restart"
+          onClick={() => onRestartFrom(step.execIndex!)}
+          aria-label={`Restart from step ${step.execIndex}`}
+          title="Restart from this step"
+        >
+          ↻
+        </button>
+      )}
     </div>
   )
 }
 
-export default function QueuePanel(): React.JSX.Element {
+export default function QueuePanel({
+  onRestartFrom,
+}: {
+  onRestartFrom?: (n: number) => void
+} = {}): React.JSX.Element {
   const [state, setState] = useState<QueueState>(INITIAL_STATE)
 
   useEffect(() => {
@@ -68,7 +88,9 @@ export default function QueuePanel(): React.JSX.Element {
         {steps.length === 0 ? (
           <div className="qp-empty">No steps loaded</div>
         ) : (
-          steps.map((s) => <StepRow key={s.lineNo} step={s} />)
+          steps.map((s) => (
+            <StepRow key={s.lineNo} step={s} onRestartFrom={onRestartFrom} />
+          ))
         )}
       </div>
     </section>

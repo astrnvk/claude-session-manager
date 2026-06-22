@@ -36,6 +36,8 @@
 .sb-pill--idle    { color: var(--sb-status-idle,    #8b949e); }
 .sb-pill--running { color: var(--sb-status-running, #3fb950); }
 .sb-pill--waiting { color: var(--sb-status-waiting, #e3b341); }
+.sb-pill--stopping { color: var(--sb-status-idle,   #8b949e); }
+.sb-pill--paused  { color: var(--sb-status-waiting, #e3b341); }
 .sb-pill--done    { color: var(--sb-status-done,    #56d364); }
 .sb-pill--error   { color: var(--sb-status-error,   #f85149); }
 
