@@ -23,6 +23,12 @@ import {
 } from './persistence'
 import { isPidAlive, killTree } from './orphan-detect'
 import { handleOrphanDetection, handleExitClear } from './index.persistence-helpers'
+import {
+  wireHistoryArchive,
+  wireHistoryFinalize,
+  handleListRuns,
+  handleReadStepLog,
+} from './index.history-helpers'
 import { isBoundsValid, makeDebouncedSave, type Bounds } from './window-prefs'
 import icon from '../../resources/icon.png?asset'
 
@@ -46,6 +52,15 @@ function lrp(): string {
   return lastRunPath(userDataDir)
 }
 
+function historyDir(): string {
+  if (userDataDir == null) throw new Error('userDataDir not yet set')
+  return join(userDataDir, 'history')
+}
+
+// Tracks the currently-active runId for finalize on exit.
+// Set inside the pipelineStart onSpawned callback, cleared after finalizeRun.
+let currentRunId: string | null = null
+
 function send(channel: string, payload: unknown): void {
   mainWindow?.webContents.send(channel, payload)
   if (channel === IpcChannels.pipelineLine) {
@@ -63,6 +78,13 @@ function send(channel: string, payload: unknown): void {
     handleExitClear(code, {
       userDataDir: () => userDataDir,
       deleteLastRun: () => deleteIfExists(lrp()),
+    })
+    // Phase 8: finalize the history meta.json for ANY exit code
+    wireHistoryFinalize(code, new Date().toISOString(), {
+      historyDir,
+      userDataDir: () => userDataDir,
+      currentRunId: () => currentRunId,
+      setCurrentRunId: (id) => { currentRunId = id },
     })
   }
 }
@@ -187,13 +209,21 @@ if (!gotTheLock) {
       tracker.reset()
       queueStore.reset()
       const startAt = validateStartAt(opts.startAt, queueStore.get().total)
+      // Capture startedAt BEFORE spawning so archive and last-run.json share the same timestamp
+      const startedAtISO = new Date().toISOString()
       return pm.start({ dryRun, startAt, workDir, gitCommit }, (pid) => {
+        // Phase 7: write last-run.json for orphan detection
         atomicWriteJson(lrp(), {
           pid,
-          startedAt: new Date().toISOString(),
+          startedAt: startedAtISO,
           startAt: startAt ?? null,
           workDir: workDir ?? null,
         } satisfies LastRun)
+        // Phase 8: archive prior C:/tmp/autopilot/logs/ to history, write meta.json upfront
+        currentRunId = wireHistoryArchive(pid, startedAtISO, startAt ?? null, workDir ?? null, {
+          historyDir,
+          userDataDir: () => userDataDir,
+        })
       })
     })
 
@@ -230,6 +260,15 @@ if (!gotTheLock) {
       if (from < 1 || to < 1) return { ok: false, error: 'invalid lineNo' }
       return queueStore.reorder(from, to)
     })
+
+    // Phase 8: history IPC handlers
+    ipcMain.handle(IpcChannels.historyListRuns, () =>
+      handleListRuns({ historyDir, userDataDir: () => userDataDir }),
+    )
+
+    ipcMain.handle(IpcChannels.historyReadStepLog, (_event, raw: unknown) =>
+      handleReadStepLog(raw, { historyDir, userDataDir: () => userDataDir }),
+    )
 
     // Orphan detection — BEFORE createWindow so dialog blocks app startup if needed
     userDataDir = app.getPath('userData')
