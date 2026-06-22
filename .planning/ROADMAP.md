@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 3: StdoutParser + PipelineState + StatusBar** - Parse stdout markers into typed state; show current step, progress bar, status indicator, rate-limit countdown
 - [ ] **Phase 4: QueueStore + QueuePanel (read-only)** - Parse steps.txt into a panel with per-step status driven by completion markers
 - [x] **Phase 5: Pipeline Controls** - Start, Stop (tree-kill), Pause (stop-after-current), and Restart-from-step N (completed 2026-06-22)
-- [ ] **Phase 6: Queue Editing** - Form-based add, delete, and drag-and-drop reorder with lossless steps.txt writes (only when not running)
+- [x] **Phase 6: Queue Editing** - Form-based add, delete, and drag-and-drop reorder with lossless steps.txt writes (only when not running) (completed 2026-06-22)
 - [ ] **Phase 7: Persistence + Orphan Detection** - Survive app restart; detect orphaned run.ps1 trees on launch and offer reattach or kill
 - [ ] **Phase 8: History Panel** - List past runs and view any past step's stepNN.log
 - [ ] **Phase 9: Resume Toast Notification** - Windows toast fired when the pipeline auto-resumes after a rate-limit wait
@@ -134,11 +134,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User can reorder steps via drag-and-drop, only when the pipeline is not running
   4. All edits write steps.txt atomically (temp+rename) preserving existing comments and format
 
-**Plans**: 2/3 plans executed
+**Plans**: 3/3 plans complete
 
 - [x] 06-01-PLAN.md
 - [x] 06-02-PLAN.md
-- [ ] 06-03-PLAN.md
+- [x] 06-03-PLAN.md
 
 **UI hint**: yes
 
@@ -207,7 +207,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | 3. StdoutParser + PipelineState + StatusBar | 0/2 | Planned | - |
 | 4. QueueStore + QueuePanel (read-only) | 0/2 | Planned | - |
 | 5. Pipeline Controls | 4/4 | Complete    | 2026-06-22 |
-| 6. Queue Editing | 2/3 | In Progress|  |
+| 6. Queue Editing | 3/3 | Complete    | 2026-06-22 |
 | 7. Persistence + Orphan Detection | 0/TBD | Not started | - |
 | 8. History Panel | 0/TBD | Not started | - |
 | 9. Resume Toast Notification | 0/TBD | Not started | - |
